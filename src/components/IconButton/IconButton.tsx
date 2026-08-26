@@ -36,7 +36,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
     aria-label={label}
     title={label}
     className={clsx(
-      "inline-flex items-center justify-center rounded-full ui-interactive ui-focus-ring ui-hover-lift ui-press",
+      "inline-flex items-center justify-center rounded-full ui-interactive ui-focus-ring ui-press",
       variantStyles[variant],
       sizeStyles[size],
       className,
