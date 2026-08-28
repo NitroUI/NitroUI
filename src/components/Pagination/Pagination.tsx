@@ -34,7 +34,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           type="button"
           onClick={() => onPageChange(page)}
           className={clsx(
-            "rounded-xl px-3 py-1.5 text-sm ui-focus-ring ui-interactive ui-hover-lift ui-press",
+            "rounded-xl px-3 py-1.5 text-sm ui-focus-ring ui-interactive",
             page === currentPage
               ? "bg-slate-900 text-white"
               : "border border-slate-200 text-slate-700 hover:bg-slate-50",
