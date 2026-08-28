@@ -82,7 +82,7 @@ const Tabs: React.FC<TabsProps> = ({
               key={item.id}
               className={`rounded-xl flex items-center gap-2 px-3 py-2 text-xs sm:text-sm md:text-base font-medium tracking-tight transition-all duration-200 ease-in-out ${
                 activeTabId === item.id ? `${variants[variant].filled}` : variants[variant].outlined
-              } ui-focus-ring ui-interactive ui-hover-lift ui-press`}
+              } ui-interactive`}
               onClick={() => handleTabClick(item.id)}
               aria-selected={activeTabId === item.id}
               role="tab"
