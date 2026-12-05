@@ -1,65 +1,35 @@
 import type { Variant } from "../theme";
 
 export interface VariantConfig {
-  accentBg: string;
-  iconColor: string;
-  textColor: string;
-  hoverBg: string;
+  tile: string;
 }
 
 export const variants: Record<Variant, VariantConfig> = {
   primary: {
-    accentBg: "bg-primary",
-    iconColor: "text-primary",
-    textColor: "text-fg",
-    hoverBg: "hover:bg-overlay/[0.02]",
+    tile: "border-primary/25 bg-primary/[0.10] text-primary",
   },
   white: {
-    accentBg: "bg-line-strong",
-    iconColor: "text-fg-muted",
-    textColor: "text-fg",
-    hoverBg: "hover:bg-overlay/[0.02]",
+    tile: "border-line-strong bg-overlay/[0.05] text-fg",
   },
   secondary: {
-    accentBg: "bg-fg",
-    iconColor: "text-fg-muted",
-    textColor: "text-fg",
-    hoverBg: "hover:bg-overlay/[0.02]",
+    tile: "border-line-strong bg-overlay/[0.05] text-fg-soft",
   },
   success: {
-    accentBg: "bg-success",
-    iconColor: "text-success",
-    textColor: "text-fg",
-    hoverBg: "hover:bg-success/[0.04]",
+    tile: "border-success/25 bg-success/[0.10] text-success",
   },
   info: {
-    accentBg: "bg-info",
-    iconColor: "text-info",
-    textColor: "text-fg",
-    hoverBg: "hover:bg-info/[0.04]",
+    tile: "border-info/25 bg-info/[0.10] text-info",
   },
   warning: {
-    accentBg: "bg-warning",
-    iconColor: "text-warning",
-    textColor: "text-fg",
-    hoverBg: "hover:bg-warning/[0.04]",
+    tile: "border-warning/25 bg-warning/[0.10] text-warning",
   },
   help: {
-    accentBg: "bg-help",
-    iconColor: "text-help",
-    textColor: "text-fg",
-    hoverBg: "hover:bg-help/[0.04]",
+    tile: "border-help/25 bg-help/[0.10] text-help",
   },
   danger: {
-    accentBg: "bg-danger",
-    iconColor: "text-danger",
-    textColor: "text-fg",
-    hoverBg: "hover:bg-danger/[0.04]",
+    tile: "border-danger/25 bg-danger/[0.10] text-danger",
   },
   text: {
-    accentBg: "bg-fg-subtle",
-    iconColor: "text-fg-muted",
-    textColor: "text-fg",
-    hoverBg: "hover:bg-overlay/[0.02]",
+    tile: "border-line bg-transparent text-fg-muted",
   },
 };

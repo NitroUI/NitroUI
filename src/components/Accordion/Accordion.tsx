@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
+import clsx from "clsx";
+import { ChevronDown } from "lucide-react";
 import type { AccordionProps } from "./Accordion.types";
 import { variants } from "./Accordion.variants";
 
@@ -11,6 +13,7 @@ const Accordion: React.FC<AccordionProps> = ({
 }) => {
   const [openIds, setOpenIds] = useState<string[]>(defaultOpenIds);
   const config = variants[variant];
+  const baseId = useId().replace(/:/g, "");
 
   const toggleItem = (id: string) => {
     setOpenIds((prev) => {
@@ -23,61 +26,67 @@ const Accordion: React.FC<AccordionProps> = ({
   };
 
   return (
-    <div className={`ui-surface w-full divide-y divide-line overflow-hidden ${className}`}>
-      {items.map((item) => {
+    <div className={clsx("ui-surface w-full overflow-hidden", className)}>
+      {items.map((item, index) => {
         const isOpen = openIds.includes(item.id);
-        return (
-          <div key={item.id} className="relative group/item transition-colors duration-200">
-            <div
-              className={`absolute left-0 top-4 h-5 w-[2px] rounded-r-full z-10 pointer-events-none transition-colors duration-200 ${
-                isOpen ? `${config.accentBg} ${config.iconColor}` : "bg-transparent"
-              }`}
-            />
+        const triggerId = `accordion-${baseId}-${index}-trigger`;
+        const panelId = `accordion-${baseId}-${index}-panel`;
 
+        return (
+          <div
+            key={item.id}
+            className="group/item border-b border-line last:border-b-0 transition-colors duration-150"
+            data-state={isOpen ? "open" : "closed"}
+          >
             <button
-              className={`flex items-center justify-between w-full px-5 py-4 text-left transition-colors ${
-                isOpen ? "" : config.hoverBg
-              }`}
-              onClick={() => toggleItem(item.id)}
+              type="button"
+              id={triggerId}
               aria-expanded={isOpen}
-              aria-controls={`accordion-content-${item.id}`}
+              aria-controls={panelId}
+              onClick={() => toggleItem(item.id)}
+              className={clsx(
+                "flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left ui-interactive ui-focus",
+                isOpen ? "bg-overlay/[0.02]" : "hover:bg-overlay/[0.03]",
+              )}
             >
-              <div className="flex items-center flex-1 min-w-0 pl-1">
-                <span
-                  className={`text-sm truncate transition-colors duration-200 ${
-                    isOpen ? config.textColor : "text-fg-soft"
-                  }`}
-                >
-                  {item.header}
-                </span>
-              </div>
-              <svg
-                className={`w-4 h-4 text-fg-subtle transition-transform duration-300 ease-out flex-shrink-0 ${
-                  isOpen ? "rotate-180 text-fg-soft" : "group-hover/item:text-fg-muted"
-                }`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+              <span
+                className={clsx(
+                  "min-w-0 truncate text-[13px] font-medium tracking-tight transition-colors duration-150",
+                  isOpen ? "text-fg" : "text-fg-soft group-hover/item:text-fg",
+                )}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 9l-7 7-7-7"
+                {item.header}
+              </span>
+
+              <span
+                aria-hidden="true"
+                className={clsx(
+                  "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors duration-150",
+                  isOpen
+                    ? config.tile
+                    : "border-line bg-inset text-fg-subtle group-hover/item:border-line-strong group-hover/item:text-fg-muted",
+                )}
+              >
+                <ChevronDown
+                  className={clsx(
+                    "h-3.5 w-3.5 transition-transform duration-200 ease-out",
+                    isOpen && "rotate-180",
+                  )}
                 />
-              </svg>
+              </span>
             </button>
 
             <div
-              id={`accordion-content-${item.id}`}
-              className={`grid overflow-hidden ease-[cubic-bezier(0.22,1,0.36,1)] transition-[grid-template-rows,opacity] duration-200 ${
-                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              className={clsx(
+                "grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+              )}
             >
               <div className="overflow-hidden">
-                <div className="px-6 pb-5 text-fg-muted text-[13px] leading-relaxed">
-                  {item.content}
-                </div>
+                <div className="px-4 pb-4 text-[13px] leading-6 text-fg-muted">{item.content}</div>
               </div>
             </div>
           </div>

@@ -146,7 +146,13 @@ To prevent an initial theme flash before JavaScript loads, add this snippet insi
 
 ## Borders & Corners
 
-NitroUI uses continuous squircle corners by default, with graceful fallback to standard `border-radius` where `corner-shape` is unsupported.
+NitroUI uses continuous squircle corners by default. The effect is applied with `corner-shape: squircle` only inside a `@supports (corner-shape: squircle)` block, so browsers that don't support it — including older Safari releases, Firefox Mobile, and other engines — automatically keep standard, smooth `border-radius` corners. No JavaScript or extra markup is required.
+
+> **Browser support:** `corner-shape` currently requires a Chromium browser with support (Chrome/Edge 139+). Chrome on iOS uses WebKit, not Blink, so desktop Chrome support does not apply there — it follows the iOS WebKit version instead. WebKit reached `corner-shape` in Safari 27.3, but the `squircle` keyword is still preview-only there, so most iOS browsers (including Chrome and Firefox on iOS) report `false`. Older iOS versions, Firefox Mobile, and other unsupported engines keep the standard `border-radius` fallback. To check the current browser, run `CSS.supports("corner-shape", "squircle")` in the console. If it returns `false`, the fallback is active by design.
+
+On unsupported engines the radius scale is also tightened automatically, because the same values render as full circles and read much rounder without the squircle. For example, `--nb-radius-xl` drops from `1.75rem` to `0.625rem` and `--nb-radius-2xl` from `2.5rem` to `0.875rem`. `data-corners="sharp"` keeps its zeroed scale.
+
+The squircle is applied to Tailwind `rounded-*` utilities (including the bare `rounded` class) and the library's `.ui-surface`, `.ui-surface-muted`, `.ui-elevated`, `.ui-control`, and `.ui-active` classes. Custom elements that use an inline `border-radius` need `corner-shape` applied manually.
 
 Choose a corner preset using `data-corners`:
 

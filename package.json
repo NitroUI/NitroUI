@@ -1,11 +1,11 @@
 {
   "name": "@nitrobrain/ui",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "description": "Modern minimal React UI component library",
   "license": "MIT",
   "author": "NitroBrain",
-  "homepage": "https://ui.nitrobrain.dev",
+  "homepage": "https://github.com/NitroUI/NitroUI#nitroui",
   "repository": {
     "type": "git",
     "url": "https://github.com/NitroBrain/NitroUI"
@@ -48,6 +48,7 @@
     "access": "public"
   },
   "scripts": {
+    "dev": "vite",
     "build": "vite build && tsc -p tsconfig.lib.json --emitDeclarationOnly && node scripts/build-css.mjs",
     "lint": "eslint .",
     "test:unit": "vitest",

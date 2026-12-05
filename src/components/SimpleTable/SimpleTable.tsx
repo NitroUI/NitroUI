@@ -9,22 +9,25 @@ export interface SimpleTableColumn<T> {
 export interface SimpleTableProps<T extends Record<string, React.ReactNode>> {
   columns: SimpleTableColumn<T>[];
   rows: T[];
+  emptyMessage?: string;
   className?: string;
 }
 
 export const SimpleTable = <T extends Record<string, React.ReactNode>>({
   columns,
   rows,
+  emptyMessage = "No data to display.",
   className = "",
 }: SimpleTableProps<T>) => (
   <div className={clsx("ui-surface min-w-0 overflow-x-auto [contain:inline-size]", className)}>
-    <table className="w-full min-w-[560px] text-left text-sm">
-      <thead className="text-fg-subtle">
+    <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+      <thead className="bg-inset">
         <tr>
           {columns.map((column) => (
             <th
               key={String(column.key)}
-              className="px-4 py-3 text-[11px] font-normal tracking-wide"
+              scope="col"
+              className="px-4 py-2.5 text-[11px] font-medium tracking-wide text-fg-subtle"
             >
               {column.header}
             </th>
@@ -32,46 +35,29 @@ export const SimpleTable = <T extends Record<string, React.ReactNode>>({
         </tr>
       </thead>
       <tbody>
-        {rows.map((row) => {
-          const candidateId = row.id;
-          const rowKey =
-            typeof candidateId === "string" || typeof candidateId === "number"
-              ? String(candidateId)
-              : Object.entries(row)
-                  .map(([key, value]) => {
-                    if (
-                      typeof value === "string" ||
-                      typeof value === "number" ||
-                      typeof value === "boolean"
-                    ) {
-                      return `${key}:${value}`;
-                    }
-
-                    if (value == null) {
-                      return `${key}:empty`;
-                    }
-
-                    if (Array.isArray(value)) {
-                      return `${key}:array-${value.length}`;
-                    }
-
-                    return `${key}:node`;
-                  })
-                  .join("|");
-
-          return (
+        {rows.length === 0 ? (
+          <tr>
+            <td
+              colSpan={columns.length}
+              className="border-t border-line px-4 py-12 text-center text-[13px] text-fg-muted"
+            >
+              {emptyMessage}
+            </td>
+          </tr>
+        ) : (
+          rows.map((row, index) => (
             <tr
-              key={rowKey}
-              className="border-t border-line text-fg-soft transition-colors hover:bg-overlay/[0.02]"
+              key={index}
+              className="border-t border-line text-fg-soft transition-colors duration-150 hover:bg-overlay/[0.03]"
             >
               {columns.map((column) => (
-                <td key={String(column.key)} className="px-4 py-3">
+                <td key={String(column.key)} className="px-4 py-3 align-middle">
                   {row[column.key]}
                 </td>
               ))}
             </tr>
-          );
-        })}
+          ))
+        )}
       </tbody>
     </table>
   </div>
