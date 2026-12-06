@@ -34,6 +34,7 @@ import { Select } from "@nitrobrain/ui";
 
 - the current selection is shown in the trigger
 - the menu closes after a selection is made
+- arrow-key and typeahead navigation update the selected value immediately and call `onOptionSelect`
 - the control keeps the form compact while still exposing multiple choices
 - the menu is rendered in a portal and stays anchored to the trigger on scroll and resize, so surrounding `overflow` containers cannot clip it
 - the menu flips above or below the trigger when there is not enough space, and its height is capped to the available viewport space
@@ -42,7 +43,8 @@ import { Select } from "@nitrobrain/ui";
 
 - include a useful label or placeholder
 - make sure the selected value is readable when collapsed
-- group long option lists if they need extra structure
+- use `ArrowDown` and `ArrowUp` to change the selection; `Home` and `End` select the first or last option
+- press `Enter` or `Space` to confirm the focused option and close the list; press `Escape` to close without changing focus
 
 ## Styling notes
 
