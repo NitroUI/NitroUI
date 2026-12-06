@@ -55,11 +55,37 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
     [setTheme, theme, transitionDuration],
   );
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const currentIndex = list.findIndex((id) => id === theme);
+    let nextIndex: number | null = null;
+
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIndex = (currentIndex + 1) % list.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIndex = (currentIndex - 1 + list.length) % list.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = list.length - 1;
+    }
+
+    if (nextIndex === null) {
+      return;
+    }
+
+    event.preventDefault();
+    const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]');
+    buttons[nextIndex]?.focus();
+    buttons[nextIndex]?.click();
+  };
+
   return (
     <div
       ref={indicator.containerRef}
       role="radiogroup"
       aria-label="Theme"
+      aria-orientation="horizontal"
+      onKeyDown={handleKeyDown}
       className={clsx(
         "relative inline-flex items-center gap-0.5 rounded-xl border border-line bg-inset p-1",
         className,
@@ -95,6 +121,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
             aria-checked={active}
             aria-label={meta.label}
             title={meta.label}
+            tabIndex={active ? 0 : -1}
             onClick={(event) => handleThemeChange(id, event)}
             className={clsx(
               "relative inline-flex items-center justify-center gap-1.5 rounded-lg border border-transparent transition-colors duration-300 ui-focus",
@@ -103,6 +130,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
             )}
           >
             <Icon
+              aria-hidden="true"
               className={clsx(sizeStyles[size].icon, active && id === "nitro" && "text-primary")}
             />
             {showLabels && <span>{meta.label}</span>}
