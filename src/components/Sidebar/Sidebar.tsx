@@ -391,7 +391,6 @@ const Sidebar: React.FC<SidebarProps> = ({
             ? `${collapsedWidthPx}px`
             : `${expandedWidthPx}px`,
       }}
-      aria-expanded={!isCollapsed}
     >
       <div
         className={clsx(
