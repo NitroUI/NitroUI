@@ -14,7 +14,7 @@ export default defineConfig({
       fileName: (format) => `index.${format === "es" ? "mjs" : "cjs"}`,
     },
     rollupOptions: {
-      external: [/^react($|\/)/, /^react-dom($|\/)/, "clsx", /^lucide-react($|\/)/, /^shiki($|\/)/],
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^lucide-react($|\/)/, /^shiki($|\/)/],
       output: {
         globals: {
           react: "React",
