@@ -1,6 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 import clsx from "clsx";
 import { Check, ChevronsUpDown } from "lucide-react";
+import { useFloatingPanel } from "../../utils/useFloatingPanel";
 import { type Variant } from "../theme";
 
 type SelectOption = {
@@ -42,7 +44,12 @@ const Select: React.FC<SelectProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOptionId, setSelectedOptionId] = useState(defaultOptionId);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const listboxId = useId();
+  const { triggerRef, panelRef, style } = useFloatingPanel<HTMLButtonElement>({
+    open: isOpen,
+    placement,
+    gutter: 6,
+  });
 
   useEffect(() => {
     if (!isOpen) {
@@ -50,7 +57,9 @@ const Select: React.FC<SelectProps> = ({
     }
 
     const onPointerDown = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) {
+      const target = e.target as Node;
+
+      if (!triggerRef.current?.contains(target) && !panelRef.current?.contains(target)) {
         setIsOpen(false);
       }
     };
@@ -63,7 +72,7 @@ const Select: React.FC<SelectProps> = ({
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [isOpen]);
+  }, [isOpen, panelRef, triggerRef]);
 
   const handleOptionClick = (id: string) => {
     setSelectedOptionId(id);
@@ -75,11 +84,13 @@ const Select: React.FC<SelectProps> = ({
   const SelectedIcon = selectedOption?.icon;
 
   return (
-    <div ref={rootRef} className={clsx("relative h-fit w-full max-w-xs self-start", className)}>
+    <div className={clsx("relative h-fit w-full max-w-xs self-start", className)}>
       <button
+        ref={triggerRef}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-controls={isOpen ? listboxId : undefined}
         className={clsx(
           "ui-control flex h-10 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-sm ui-interactive",
           isOpen && "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]",
@@ -99,41 +110,48 @@ const Select: React.FC<SelectProps> = ({
         <ChevronsUpDown className="h-4 w-4 shrink-0 text-fg-subtle" />
       </button>
 
-      {isOpen && (
-        <div
-          role="listbox"
-          className={clsx(
-            "ui-elevated absolute left-0 right-0 z-30 flex max-h-72 origin-top flex-col gap-1 overflow-auto rounded-md p-1 z-1000",
-            placement === "top"
-              ? "bottom-full mb-1.5 origin-bottom animate-fade-down"
-              : "top-full mt-1.5 origin-top animate-fade-up",
-          )}
-        >
-          {options.map((option) => {
-            const selected = selectedOptionId === option.id;
-            const Icon = option.icon;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                role="option"
-                aria-selected={selected}
-                className={clsx(
-                  "flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-sm ui-interactive",
-                  selected
-                    ? "bg-overlay/[0.06] text-fg"
-                    : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
-                )}
-                onClick={() => handleOptionClick(option.id)}
-              >
-                {Icon && <Icon className="h-4 w-4 shrink-0 text-fg-subtle" />}
-                <span className="flex-1 truncate">{option.label}</span>
-                {selected && <Check className={clsx("h-4 w-4 shrink-0", accentText[variant])} />}
-              </button>
-            );
-          })}
-        </div>
-      )}
+      {isOpen &&
+        style &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            ref={panelRef}
+            id={listboxId}
+            role="listbox"
+            style={style}
+            className={clsx(
+              "ui-elevated flex flex-col gap-1 overflow-auto rounded-md p-1",
+              placement === "top"
+                ? "origin-bottom animate-fade-down"
+                : "origin-top animate-fade-up",
+            )}
+          >
+            {options.map((option) => {
+              const selected = selectedOptionId === option.id;
+              const Icon = option.icon;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  className={clsx(
+                    "flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-sm ui-interactive",
+                    selected
+                      ? "bg-overlay/[0.06] text-fg"
+                      : "text-fg-muted hover:bg-overlay/[0.04] hover:text-fg",
+                  )}
+                  onClick={() => handleOptionClick(option.id)}
+                >
+                  {Icon && <Icon className="h-4 w-4 shrink-0 text-fg-subtle" />}
+                  <span className="flex-1 truncate">{option.label}</span>
+                  {selected && <Check className={clsx("h-4 w-4 shrink-0", accentText[variant])} />}
+                </button>
+              );
+            })}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };
