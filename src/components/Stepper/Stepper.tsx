@@ -21,6 +21,7 @@ export const Stepper: React.FC<StepperProps> = ({ items, activeStep, className =
       return (
         <li
           key={item.id}
+          aria-current={isActive ? "step" : undefined}
           className={clsx("flex items-center", index < items.length - 1 && "flex-1")}
         >
           <div
@@ -31,7 +32,7 @@ export const Stepper: React.FC<StepperProps> = ({ items, activeStep, className =
               !isComplete && !isActive && "border-line bg-inset text-fg-subtle",
             )}
           >
-            {isComplete ? <Check className="h-4 w-4" /> : index + 1}
+            {isComplete ? <Check aria-hidden="true" className="h-4 w-4" /> : index + 1}
           </div>
           <span
             className={clsx(
