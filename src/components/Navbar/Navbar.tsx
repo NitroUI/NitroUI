@@ -40,6 +40,7 @@ interface NavbarProps {
   mobileItemClassName?: string;
   searchClassName?: string;
   userMenu?: React.ReactNode;
+  ariaLabel?: string;
   className?: string;
 }
 
@@ -120,6 +121,7 @@ const Navbar: React.FC<NavbarProps> = ({
   mobileItemClassName = "",
   searchClassName = "",
   userMenu,
+  ariaLabel = "Primary navigation",
   className = "",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -222,6 +224,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const bar = (
     <nav
       ref={navRef}
+      aria-label={ariaLabel}
       className={clsx(
         "relative w-full",
         roundedStyles[rounded ?? (floating ? "2xl" : "none")],
