@@ -56,6 +56,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({
   const generatedId = useId();
   const id = propId ?? generatedId;
   const isChecked = indeterminate ? true : checked;
+  const descriptionId = description ? `${id}-description` : undefined;
 
   return (
     <label
@@ -83,6 +84,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({
           id={id}
           checked={isChecked}
           disabled={disabled}
+          aria-describedby={descriptionId}
           onChange={(e) => onChange?.(e.target.checked)}
           className="sr-only"
           ref={(el) => {
@@ -92,9 +94,9 @@ export const Checkbox: React.FC<CheckboxProps> = ({
           }}
         />
         {indeterminate ? (
-          <Minus className={clsx("stroke-[3]", sizeStyles[size].icon)} />
+          <Minus aria-hidden="true" className={clsx("stroke-[3]", sizeStyles[size].icon)} />
         ) : checked ? (
-          <Check className={clsx("stroke-[3]", sizeStyles[size].icon)} />
+          <Check aria-hidden="true" className={clsx("stroke-[3]", sizeStyles[size].icon)} />
         ) : null}
       </span>
 
@@ -106,7 +108,10 @@ export const Checkbox: React.FC<CheckboxProps> = ({
             </span>
           )}
           {description && (
-            <span className={clsx("text-fg-subtle mt-0.5", sizeStyles[size].desc)}>
+            <span
+              id={descriptionId}
+              className={clsx("text-fg-subtle mt-0.5", sizeStyles[size].desc)}
+            >
               {description}
             </span>
           )}
