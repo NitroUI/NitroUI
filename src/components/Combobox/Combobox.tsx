@@ -43,10 +43,13 @@ export const Combobox: React.FC<ComboboxProps> = ({
 }) => {
   const generatedId = useId();
   const id = propId ?? generatedId;
+  const listboxId = `${id}-listbox`;
+  const errorId = `${id}-error`;
 
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
   const selectedOption = options.find((o) => o.value === value) ?? null;
@@ -78,6 +81,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
   const close = useCallback(() => {
     setIsOpen(false);
     setQuery("");
+    triggerRef.current?.focus();
   }, []);
 
   const handleSelect = (opt: ComboboxOption) => {
@@ -86,7 +90,9 @@ export const Combobox: React.FC<ComboboxProps> = ({
     }
 
     onChange?.(opt.value === value ? null : opt.value);
-    close();
+    setIsOpen(false);
+    setQuery("");
+    triggerRef.current?.focus();
   };
 
   const handleClear = (e: React.MouseEvent) => {
@@ -101,13 +107,14 @@ export const Combobox: React.FC<ComboboxProps> = ({
 
     const handler = (e: MouseEvent) => {
       if (!containerRef.current?.contains(e.target as Node)) {
-        close();
+        setIsOpen(false);
+        setQuery("");
       }
     };
 
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
-  }, [isOpen, close]);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -132,53 +139,61 @@ export const Combobox: React.FC<ComboboxProps> = ({
         </label>
       )}
 
-      <button
-        id={id}
-        type="button"
-        disabled={disabled}
-        onClick={isOpen ? close : open}
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        className={clsx(
-          "w-full flex items-center justify-between gap-2",
-          "h-10 rounded-xl border px-3 text-sm shadow-highlight ui-interactive outline-none",
-          error
-            ? "border-danger/40 ring-4 ring-danger/10"
-            : isOpen
-              ? "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]"
-              : "border-line hover:border-line-strong",
-          "bg-inset text-fg",
-          disabled && "opacity-50 cursor-not-allowed",
-        )}
-      >
-        <span className={clsx("truncate", !selectedOption && "text-fg-subtle")}>
-          {selectedOption?.label ?? placeholder}
-        </span>
-        <span className="flex shrink-0 items-center gap-1">
-          {clearable && selectedOption && (
-            <span
-              role="button"
-              tabIndex={0}
+      <div className="relative">
+        <button
+          ref={triggerRef}
+          id={id}
+          type="button"
+          disabled={disabled}
+          onClick={isOpen ? close : open}
+          aria-expanded={isOpen}
+          aria-haspopup="listbox"
+          aria-controls={isOpen ? listboxId : undefined}
+          aria-invalid={error || undefined}
+          aria-describedby={error && errorMessage ? errorId : undefined}
+          className={clsx(
+            "w-full flex items-center justify-between gap-2",
+            "h-10 rounded-xl border px-3 pr-14 text-sm shadow-highlight ui-interactive outline-none",
+            error
+              ? "border-danger/40 ring-4 ring-danger/10"
+              : isOpen
+                ? "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]"
+                : "border-line hover:border-line-strong",
+            "bg-inset text-fg",
+            disabled && "opacity-50 cursor-not-allowed",
+          )}
+        >
+          <span className={clsx("truncate", !selectedOption && "text-fg-subtle")}>
+            {selectedOption?.label ?? placeholder}
+          </span>
+        </button>
+
+        <span className="absolute inset-y-0 right-3 flex items-center gap-1">
+          {clearable && selectedOption && !disabled && (
+            <button
+              type="button"
               onClick={handleClear}
-              onKeyDown={(e) => e.key === "Enter" && handleClear(e as unknown as React.MouseEvent)}
-              className="text-fg-subtle hover:text-fg-muted transition-colors p-0.5 rounded"
+              className="rounded p-0.5 text-fg-subtle transition-colors hover:text-fg-muted ui-focus"
               aria-label="Clear selection"
             >
-              <X className="h-3.5 w-3.5" />
-            </span>
+              <X aria-hidden="true" className="h-3.5 w-3.5" />
+            </button>
           )}
           <ChevronDown
+            aria-hidden="true"
             className={clsx(
               "h-4 w-4 text-fg-subtle transition-transform duration-200",
               isOpen && "rotate-180",
             )}
           />
         </span>
-      </button>
+      </div>
 
       {isOpen && (
         <div
+          id={listboxId}
           role="listbox"
+          aria-label={label ?? "Options"}
           className={clsx(
             "absolute z-50 mt-1.5 w-full",
             "ui-elevated rounded-xl overflow-hidden animate-fade-up",
@@ -186,18 +201,26 @@ export const Combobox: React.FC<ComboboxProps> = ({
         >
           <div className="p-2 border-b border-line">
             <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-black/20 border border-line">
-              <Search className="h-3.5 w-3.5 shrink-0 text-fg-subtle" />
+              <Search aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-fg-subtle" />
               <input
                 ref={searchRef}
-                type="text"
+                type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
+                aria-controls={listboxId}
+                aria-autocomplete="list"
                 className="flex-1 bg-transparent text-sm text-fg placeholder:text-fg-subtle outline-none"
               />
               {query && (
-                <button onClick={() => setQuery("")} className="text-fg-subtle hover:text-fg-muted">
-                  <X className="h-3 w-3" />
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="text-fg-subtle hover:text-fg-muted ui-focus"
+                >
+                  <X aria-hidden="true" className="h-3 w-3" />
                 </button>
               )}
             </div>
@@ -205,10 +228,16 @@ export const Combobox: React.FC<ComboboxProps> = ({
 
           <div className="max-h-60 overflow-y-auto p-1">
             {filtered.length === 0 ? (
-              <div className="px-3 py-6 text-center text-sm text-fg-subtle">{emptyMessage}</div>
+              <div role="status" className="px-3 py-6 text-center text-sm text-fg-subtle">
+                {emptyMessage}
+              </div>
             ) : (
               Object.entries(groups).map(([group, items]) => (
-                <div key={group}>
+                <div
+                  key={group}
+                  role="group"
+                  aria-label={group === "__ungrouped__" ? undefined : group}
+                >
                   {group !== "__ungrouped__" && (
                     <div className="px-2.5 pb-1 pt-2 ui-caption">{group}</div>
                   )}
@@ -236,7 +265,9 @@ export const Combobox: React.FC<ComboboxProps> = ({
                           </span>
                         )}
                       </span>
-                      {opt.value === value && <Check className="h-4 w-4 shrink-0" />}
+                      {opt.value === value && (
+                        <Check aria-hidden="true" className="h-4 w-4 shrink-0" />
+                      )}
                     </button>
                   ))}
                 </div>
@@ -246,7 +277,11 @@ export const Combobox: React.FC<ComboboxProps> = ({
         </div>
       )}
 
-      {error && errorMessage && <p className="mt-1 text-xs text-danger">{errorMessage}</p>}
+      {error && errorMessage && (
+        <p id={errorId} role="alert" className="mt-1 text-xs text-danger">
+          {errorMessage}
+        </p>
+      )}
     </div>
   );
 };
