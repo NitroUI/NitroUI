@@ -31,6 +31,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         variant="text"
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         disabled={currentPage === 1}
+        aria-label="Previous page"
       >
         Prev
       </Button>
@@ -40,6 +41,8 @@ export const Pagination: React.FC<PaginationProps> = ({
           key={page}
           type="button"
           onClick={() => onPageChange(page)}
+          aria-label={`Page ${page}`}
+          aria-current={page === currentPage ? "page" : undefined}
           className={clsx(
             "flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs tabular-nums ui-interactive ui-press ui-focus",
             page === currentPage
@@ -57,6 +60,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         variant="text"
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
+        aria-label="Next page"
       >
         Next
       </Button>
