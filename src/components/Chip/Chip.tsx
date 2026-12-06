@@ -37,7 +37,7 @@ export const Chip: React.FC<ChipProps> = ({
         aria-label={`Remove ${label}`}
         className="-mr-0.5 rounded-md p-0.5 text-fg-subtle hover:bg-overlay/10 hover:text-fg ui-interactive ui-press"
       >
-        <X className="h-3 w-3" />
+        <X aria-hidden="true" className="h-3 w-3" />
       </button>
     )}
   </span>
