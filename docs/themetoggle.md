@@ -1,6 +1,6 @@
 # ThemeToggle
 
-ThemeToggle switches between NitroUI's 15 built-in themes using either a compact segmented control or a searchable-style swatch dropdown.
+ThemeToggle switches between NitroUI's built-in themes with a compact segmented control.
 
 ## Import
 
@@ -16,11 +16,10 @@ import { ThemeToggle, useTheme, getTheme, setTheme, THEMES, THEME_META } from "@
 
 ## API overview
 
-- `mode`: `"segmented"` (default, shows `dark`, `white`, `nitro`) or `"dropdown"` (shows all `THEMES` with color swatches)
-- `placement`: `"bottom"` (default) or `"top"` for `mode="dropdown"`
-- `themes`: optional `Theme[]` subset to display
+- `transitionDuration`: reveal duration in milliseconds (default `800`)
+- `themes`: optional `Theme[]` subset to display; defaults to `dark`, `white`, and `nitro`
 - `size`: `"sm"` | `"md"` | `"lg"`
-- `showLabels`: show theme labels in segmented mode
+- `showLabels`: show theme labels next to the icons
 - `useTheme()`: returns `{ theme, setTheme }` and stays in sync across components
 - `getTheme()` and `setTheme(theme)`: read or change the theme outside React
 - `THEMES` / `THEME_META`: full theme list and `{ label, scheme, swatch }` metadata
@@ -30,11 +29,16 @@ import { ThemeToggle, useTheme, getTheme, setTheme, THEMES, THEME_META } from "@
 - the active theme is stored on `<html data-theme="...">`
 - the choice is saved to `localStorage` and restored synchronously when `@nitrobrain/ui` loads
 - without a saved choice, the theme defaults to `dark`
+- selecting a theme plays a circular View Transition that expands from the toggle's position; browsers without the View Transition API switch instantly, and `prefers-reduced-motion: reduce` skips the reveal
 
 ## Example
 
 ```tsx
-<ThemeToggle mode="dropdown" placement="top" />
+<ThemeToggle />
+```
+
+```tsx
+<ThemeToggle themes={["dark", "white", "nitro", "sakura"]} size="md" showLabels />
 ```
 
 ```tsx
