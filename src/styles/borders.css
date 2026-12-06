@@ -3,8 +3,8 @@
     --nb-corner-shape: squircle;
 
     --nb-radius-xs: 0.5rem;
-    --nb-radius-sm: 0.75rem;
-    --nb-radius-md: 1rem;
+    --nb-radius-sm: 0.875rem;
+    --nb-radius-md: 1.125rem;
     --nb-radius-lg: 1.25rem;
     --nb-radius-xl: 1.75rem;
     --nb-radius-2xl: 2.5rem;
@@ -50,8 +50,8 @@
   @supports not (corner-shape: squircle) {
     :root:not([data-corners="sharp"]) {
       --nb-radius-xs: 0.1875rem;
-      --nb-radius-sm: 0.25rem;
-      --nb-radius-md: 0.375rem;
+      --nb-radius-sm: 0.375rem;
+      --nb-radius-md: 0.5rem;
       --nb-radius-lg: 0.5rem;
       --nb-radius-xl: 0.625rem;
       --nb-radius-2xl: 0.875rem;
