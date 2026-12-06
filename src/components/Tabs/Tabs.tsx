@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useId, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle, Circle, HelpCircle, Info, XCircle } from "lucide-react";
 import { type Variant } from "../theme";
 
@@ -47,9 +47,40 @@ const Tabs: React.FC<TabsProps> = ({
   className = "",
 }) => {
   const [activeTabId, setActiveTabId] = useState<string | number>(defaultTabId);
+  const prefix = useId().replace(/:/g, "");
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  const handleTabClick = (id: string) => {
+  const tabId = (id: string) => `${prefix}-tab-${id}`;
+  const panelId = (id: string) => `${prefix}-panel-${id}`;
+
+  const focusTab = (id: string) => {
     setActiveTabId(id);
+    tabRefs.current[id]?.focus();
+  };
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (items.length === 0) {
+      return;
+    }
+
+    let nextIndex: number | null = null;
+
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIndex = (index + 1) % items.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIndex = (index - 1 + items.length) % items.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = items.length - 1;
+    }
+
+    if (nextIndex === null) {
+      return;
+    }
+
+    event.preventDefault();
+    focusTab(items[nextIndex].id);
   };
 
   return (
@@ -59,25 +90,32 @@ const Tabs: React.FC<TabsProps> = ({
         role="tablist"
         aria-orientation="vertical"
       >
-        {items.map((item) => {
+        {items.map((item, index) => {
           const Icon = item.icon || variants[variant].icon;
+          const active = activeTabId === item.id;
           return (
             <button
               type="button"
               key={item.id}
+              ref={(element) => {
+                tabRefs.current[item.id] = element;
+              }}
               className={`flex md:w-full items-center gap-2.5 whitespace-nowrap rounded-xl border px-3 py-2 text-left text-sm tracking-tight ui-interactive ui-focus ${
-                activeTabId === item.id
+                active
                   ? "ui-active"
                   : "border-transparent text-fg-muted hover:bg-overlay/[0.03] hover:text-fg-soft"
               }`}
-              onClick={() => handleTabClick(item.id)}
-              aria-selected={activeTabId === item.id}
+              onClick={() => setActiveTabId(item.id)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
+              aria-selected={active}
               role="tab"
-              id={`tab-${item.id}`}
-              aria-controls={`panel-${item.id}`}
+              id={tabId(item.id)}
+              aria-controls={panelId(item.id)}
+              tabIndex={active ? 0 : -1}
             >
               <Icon
-                className={`h-4 w-4 flex-shrink-0 ${activeTabId === item.id ? accentText[variant] : "text-fg-subtle"}`}
+                aria-hidden="true"
+                className={`h-4 w-4 flex-shrink-0 ${active ? accentText[variant] : "text-fg-subtle"}`}
               />
               <span className="truncate">{item.label}</span>
             </button>
@@ -87,10 +125,11 @@ const Tabs: React.FC<TabsProps> = ({
       {items.map((item) => (
         <div
           key={item.id}
-          id={`panel-${item.id}`}
+          id={panelId(item.id)}
           role="tabpanel"
-          aria-labelledby={`tab-${item.id}`}
-          className={`ui-surface p-5 text-sm leading-6 text-fg-muted flex-1 ${
+          aria-labelledby={tabId(item.id)}
+          tabIndex={0}
+          className={`ui-surface p-5 text-sm leading-6 text-fg-muted flex-1 focus-visible:outline-none ${
             activeTabId === item.id ? "animate-fade-up" : "hidden"
           }`}
         >
