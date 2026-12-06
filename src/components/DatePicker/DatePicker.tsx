@@ -77,9 +77,12 @@ export const DatePicker: React.FC<DatePickerProps> = ({
 }) => {
   const generatedId = useId();
   const id = propId ?? generatedId;
+  const calendarId = `${id}-calendar`;
+  const errorId = `${id}-error`;
 
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const today = new Date();
   const [viewYear, setViewYear] = useState(today.getFullYear());
@@ -125,6 +128,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setIsOpen(false);
+        triggerRef.current?.focus();
       }
     };
 
@@ -238,66 +242,78 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         </label>
       )}
 
-      <button
-        id={id}
-        type="button"
-        disabled={disabled}
-        onClick={() => setIsOpen((o) => !o)}
-        aria-expanded={isOpen}
-        className={clsx(
-          "h-10 w-full flex items-center justify-between gap-2 rounded-xl border px-3 text-sm shadow-highlight ui-interactive outline-none",
-          error
-            ? "border-danger/40 ring-4 ring-danger/10"
-            : isOpen
-              ? "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]"
-              : "border-line hover:border-line-strong",
-          "bg-inset text-left",
-          disabled && "opacity-50 cursor-not-allowed",
-        )}
-      >
-        <span className="flex items-center gap-2">
-          <Calendar className="h-4 w-4 shrink-0 text-fg-subtle" />
-          <span className={clsx("truncate", !displayText && "text-fg-subtle")}>
-            {displayText || placeholder}
+      <div className="relative">
+        <button
+          ref={triggerRef}
+          id={id}
+          type="button"
+          disabled={disabled}
+          onClick={() => setIsOpen((o) => !o)}
+          aria-expanded={isOpen}
+          aria-haspopup="dialog"
+          aria-controls={isOpen ? calendarId : undefined}
+          aria-invalid={error || undefined}
+          aria-describedby={error && errorMessage ? errorId : undefined}
+          className={clsx(
+            "h-10 w-full flex items-center justify-between gap-2 rounded-xl border px-3 pr-14 text-sm shadow-highlight ui-interactive outline-none",
+            error
+              ? "border-danger/40 ring-4 ring-danger/10"
+              : isOpen
+                ? "border-line-strong bg-elevated ring-4 ring-overlay/[0.04]"
+                : "border-line hover:border-line-strong",
+            "bg-inset text-left",
+            disabled && "opacity-50 cursor-not-allowed",
+          )}
+        >
+          <span className="flex items-center gap-2">
+            <Calendar aria-hidden="true" className="h-4 w-4 shrink-0 text-fg-subtle" />
+            <span className={clsx("truncate", !displayText && "text-fg-subtle")}>
+              {displayText || placeholder}
+            </span>
           </span>
-        </span>
-        {clearable && displayText && (
-          <span
-            role="button"
-            tabIndex={0}
+        </button>
+        {clearable && displayText && !disabled && (
+          <button
+            type="button"
             onClick={handleClear}
-            onKeyDown={(e) => e.key === "Enter" && handleClear(e as unknown as React.MouseEvent)}
-            className="shrink-0 text-fg-subtle hover:text-fg-muted transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 shrink-0 text-fg-subtle transition-colors hover:text-fg-muted ui-focus"
             aria-label="Clear date"
           >
-            <X className="h-3.5 w-3.5" />
-          </span>
+            <X aria-hidden="true" className="h-3.5 w-3.5" />
+          </button>
         )}
-      </button>
+      </div>
 
       {isOpen && (
-        <div className={clsx("ui-elevated absolute z-50 mt-1.5 w-72 animate-fade-up p-3")}>
+        <div
+          id={calendarId}
+          role="dialog"
+          aria-label={isSingle ? "Choose a date" : "Choose a date range"}
+          className={clsx("ui-elevated absolute z-50 mt-1.5 w-72 animate-fade-up p-3")}
+        >
           <div className="flex items-center justify-between mb-3">
             <button
               type="button"
               onClick={prevMonth}
-              className="rounded-lg p-1.5 text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors"
+              aria-label="Previous month"
+              className="rounded-lg p-1.5 text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors ui-focus"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft aria-hidden="true" className="h-4 w-4" />
             </button>
-            <span className="text-sm font-medium text-fg">
+            <span aria-live="polite" className="text-sm font-medium text-fg">
               {MONTHS[viewMonth]} {viewYear}
             </span>
             <button
               type="button"
               onClick={nextMonth}
-              className="rounded-lg p-1.5 text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors"
+              aria-label="Next month"
+              className="rounded-lg p-1.5 text-fg-subtle hover:bg-overlay/[0.06] hover:text-fg transition-colors ui-focus"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight aria-hidden="true" className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="grid grid-cols-7 mb-1">
+          <div className="grid grid-cols-7 mb-1" aria-hidden="true">
             {DAYS.map((d) => (
               <div key={d} className="text-center text-[10px] text-fg-subtle py-1">
                 {d}
@@ -322,6 +338,14 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                   onClick={() => handleDayClick(day)}
                   onMouseEnter={() => rangeAnchor && setHoverDate(day)}
                   onMouseLeave={() => setHoverDate(null)}
+                  aria-label={day.toLocaleDateString("en-US", {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                  aria-pressed={selected}
+                  aria-current={isToday ? "date" : undefined}
                   className={clsx(
                     "relative h-8 w-full text-xs tabular-nums transition-colors focus:outline-none",
                     inRange && !selected && "bg-overlay/[0.06]",
@@ -372,7 +396,11 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         </div>
       )}
 
-      {error && errorMessage && <p className="mt-1 text-xs text-danger">{errorMessage}</p>}
+      {error && errorMessage && (
+        <p id={errorId} role="alert" className="mt-1 text-xs text-danger">
+          {errorMessage}
+        </p>
+      )}
     </div>
   );
 };
