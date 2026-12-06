@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { useFloatingPanel } from "../../utils/useFloatingPanel";
 import { type Variant } from "../theme";

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 
 type PopoverPlacement =
   | "top"

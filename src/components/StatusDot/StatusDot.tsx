@@ -1,5 +1,5 @@
 import React from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 
 type StatusDotVariant = "online" | "offline" | "away" | "busy";
 

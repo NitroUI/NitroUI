@@ -1,5 +1,5 @@
 import React, { createContext, useContext, forwardRef } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import type { KbdProps, KbdGroupProps, KbdKey, KbdSize, KbdVariant } from "./Kbd.types";
 import { baseKbdStyles, variantStyles, sizeStyles, KBD_KEY_MAP } from "./Kbd.variants";

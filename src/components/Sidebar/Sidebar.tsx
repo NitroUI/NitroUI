@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, ChevronLeft, X, Github, Twitter, Globe, PanelLeft } from "lucide-react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import type { NavItem, SidebarProps, NavItemBadgeProp, SidebarSocialLink } from "./Sidebar.types";
 import { surfaceStyles, variantThemes } from "./Sidebar.variants";
 import { safeHref } from "../../utils/safeHref";

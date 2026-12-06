@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useId } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 
 type SliderVariant = "default" | "success" | "info" | "warning" | "danger";
 type SliderSize = "sm" | "md" | "lg";

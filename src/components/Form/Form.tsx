@@ -1,5 +1,5 @@
 import React from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { FormContext, type FormSize, type FormVariant } from "./FormContext";
 
 export interface FormProps extends React.FormHTMLAttributes<HTMLFormElement> {

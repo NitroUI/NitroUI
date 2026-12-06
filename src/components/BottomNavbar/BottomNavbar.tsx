@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { type Variant } from "../theme";
 import { safeHref } from "../../utils/safeHref";
 

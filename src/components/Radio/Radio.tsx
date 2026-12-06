@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useId } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 
 type RadioSize = "sm" | "md" | "lg";
 type RadioVariant = "primary" | "success" | "info" | "warning" | "danger";

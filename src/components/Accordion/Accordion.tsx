@@ -1,5 +1,5 @@
 import React, { useId, useState } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { ChevronDown } from "lucide-react";
 import type { AccordionProps } from "./Accordion.types";
 import { variants } from "./Accordion.variants";

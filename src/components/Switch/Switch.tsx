@@ -1,5 +1,5 @@
 import React from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { type Variant } from "../theme";
 import type { Size } from "../../type/common";
 

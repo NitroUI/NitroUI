@@ -1,6 +1,6 @@
 import React from "react";
 import { safeHref } from "../../utils/safeHref";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 
 export interface BreadcrumbItem {
   label: string;

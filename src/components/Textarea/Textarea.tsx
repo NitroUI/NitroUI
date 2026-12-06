@@ -1,5 +1,5 @@
 import React, { useId } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 
 type TextareaSize = "sm" | "md" | "lg";
 type TextareaVariant = "default" | "filled";

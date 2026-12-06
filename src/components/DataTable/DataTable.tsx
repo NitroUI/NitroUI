@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import {
   ChevronUp,
   ChevronDown,

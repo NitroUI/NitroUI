@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { ArrowLeft, ArrowUpRight, Home } from "lucide-react";
 import { safeHref } from "../../utils/safeHref";
 import { Button } from "../Button";

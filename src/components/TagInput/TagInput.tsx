@@ -1,6 +1,6 @@
 import React, { useState, useRef, useId } from "react";
 import type { KeyboardEvent } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { X } from "lucide-react";
 
 export interface TagInputTag {

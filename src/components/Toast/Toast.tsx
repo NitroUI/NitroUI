@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useCallback, useState } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { createPortal } from "react-dom";
 import { Bell, CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 

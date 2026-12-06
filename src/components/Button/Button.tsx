@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { Spinner } from "./Icon";
 import { variantStyles, type Variant } from "../theme";
 import type { Size } from "../../type/common";

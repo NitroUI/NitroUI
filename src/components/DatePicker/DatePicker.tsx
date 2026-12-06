@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useId } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { ChevronLeft, ChevronRight, Calendar, X } from "lucide-react";
 
 export type DatePickerMode = "single" | "range";

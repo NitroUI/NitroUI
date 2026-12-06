@@ -2,7 +2,7 @@ import React from "react";
 import { Layers } from "lucide-react";
 import { Badge } from "../Badge";
 import type { InfoCardProps } from "./InfoCard.types";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 
 export const InfoCard: React.FC<InfoCardProps> = ({
   title,

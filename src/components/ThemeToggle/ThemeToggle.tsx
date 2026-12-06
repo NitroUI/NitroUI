@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { Moon, Palette, Sun, Zap } from "lucide-react";
 import type { Size } from "../../type/common";
 import { useSlidingIndicator } from "../../utils/useSlidingIndicator";

@@ -1,5 +1,5 @@
 import React from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import type { BadgeProps } from "./Badge.types";
 import { dotStyles, radiusStyles, sizeStyles, variantStyles } from "./Badge.variants";
 

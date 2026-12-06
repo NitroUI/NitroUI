@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { Menu, X, Search } from "lucide-react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { Kbd } from "../Kbd";
 import { useSlidingIndicator } from "../../utils/useSlidingIndicator";
 import { safeHref } from "../../utils/safeHref";

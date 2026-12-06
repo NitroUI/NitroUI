@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import clsx from "clsx";
+import clsx from "../../utils/clsx";
 import { ArrowUpRight, Eye, ImageOff } from "lucide-react";
 import formatRelativeTime from "../../utils/date/formatRelativeTime";
 import type { CardProps } from "./Post.types";
