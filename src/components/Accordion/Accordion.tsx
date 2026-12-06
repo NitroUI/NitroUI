@@ -80,6 +80,8 @@ const Accordion: React.FC<AccordionProps> = ({
               id={panelId}
               role="region"
               aria-labelledby={triggerId}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
               className={clsx(
                 "grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
