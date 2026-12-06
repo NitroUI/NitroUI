@@ -5,6 +5,7 @@ import clsx from "../../utils/clsx";
 import type { NavItem, SidebarProps, NavItemBadgeProp, SidebarSocialLink } from "./Sidebar.types";
 import { surfaceStyles, variantThemes } from "./Sidebar.variants";
 import { safeHref } from "../../utils/safeHref";
+import { useDismissableLayer } from "../../utils/useDismissableLayer";
 
 const defaultSocialsList: SidebarSocialLink[] = [
   { label: "GitHub", href: "https://github.com", icon: Github },
@@ -99,6 +100,11 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const closeDrawer = useCallback(() => setMobileOpen(false), [setMobileOpen]);
 
+  useDismissableLayer({
+    open: drawerMode && mobileOpen,
+    onEscape: closeDrawer,
+  });
+
   useEffect(() => {
     if (!drawerMode) {
       return;
@@ -118,18 +124,9 @@ const Sidebar: React.FC<SidebarProps> = ({
     document.documentElement.style.overflow = "hidden";
     closeButtonRef.current?.focus({ preventScroll: true });
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        closeDrawer();
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-
     return () => {
       document.body.style.overflow = previousOverflow;
       document.documentElement.style.overflow = previousRootOverflow;
-      document.removeEventListener("keydown", onKeyDown);
     };
   }, [drawerMode, mobileOpen, closeDrawer]);
 

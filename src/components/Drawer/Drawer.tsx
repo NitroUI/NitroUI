@@ -1,8 +1,9 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useCallback, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft } from "lucide-react";
 import { variantStyles, type Variant } from "../theme";
-import { focusFirst, trapFocus } from "../../utils/focus";
+import { useDismissableLayer } from "../../utils/useDismissableLayer";
+import { useFocusTrap } from "../../utils/useFocusTrap";
 
 type Direction = "left" | "right" | "top" | "bottom";
 
@@ -63,57 +64,19 @@ const Drawer: React.FC<DrawerProps> = ({
     }
   };
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (drawerRef.current && !drawerRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
+  const close = useCallback(() => setIsOpen(false), []);
 
-    if (typeof document === "undefined") {
-      return;
-    }
-
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen || typeof document === "undefined") {
-      return;
-    }
-
-    const drawer = drawerRef.current;
-    const trigger = triggerRef.current;
-
-    if (drawer) {
-      focusFirst(drawer, drawer);
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (!drawerRef.current) {
-        return;
-      }
-
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setIsOpen(false);
-        return;
-      }
-
-      trapFocus(drawerRef.current, event);
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      trigger?.focus();
-    };
-  }, [isOpen]);
+  useDismissableLayer({
+    open: isOpen,
+    primaryRef: drawerRef,
+    onOutsidePointerDown: close,
+  });
+  useFocusTrap({
+    open: isOpen,
+    containerRef: drawerRef,
+    restoreFocusRef: triggerRef,
+    onEscape: close,
+  });
 
   const drawerContent = (
     <>

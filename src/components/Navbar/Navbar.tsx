@@ -1,8 +1,9 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Menu, X, Search } from "lucide-react";
 import clsx from "../../utils/clsx";
 import { Kbd } from "../Kbd";
 import { useSlidingIndicator } from "../../utils/useSlidingIndicator";
+import { useDismissableLayer } from "../../utils/useDismissableLayer";
 import { safeHref } from "../../utils/safeHref";
 import { type Variant } from "../theme";
 import type { BorderRadius } from "../../type/common";
@@ -135,6 +136,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const shortcutKey = searchShortcut
     ? searchShortcut[searchShortcut.length - 1]?.toLowerCase()
     : "";
+  const closeMenu = useCallback(() => setIsOpen(false), []);
 
   const handleSearchChange = (value: string) => {
     onSearchChange?.(value);
@@ -150,16 +152,12 @@ const Navbar: React.FC<NavbarProps> = ({
     }
   }, [isOpen]);
 
+  useDismissableLayer({ open: isOpen, onEscape: closeMenu });
+
   useEffect(() => {
     if (!isOpen || typeof document === "undefined") {
       return;
     }
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-      }
-    };
 
     const onOutsideClick = (e: MouseEvent) => {
       const nav = navRef.current;
@@ -169,11 +167,9 @@ const Navbar: React.FC<NavbarProps> = ({
       }
     };
 
-    document.addEventListener("keydown", onKeyDown);
     document.addEventListener("click", onOutsideClick);
 
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("click", onOutsideClick);
     };
   }, [isOpen]);

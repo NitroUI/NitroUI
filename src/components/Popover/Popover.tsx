@@ -1,13 +1,6 @@
-import React, {
-  useEffect,
-  useRef,
-  useState,
-  useCallback,
-  createContext,
-  useContext,
-  useId,
-} from "react";
+import React, { useRef, useState, useCallback, createContext, useContext, useId } from "react";
 import clsx from "../../utils/clsx";
+import { useDismissableLayer } from "../../utils/useDismissableLayer";
 
 type PopoverPlacement =
   | "top"
@@ -86,39 +79,18 @@ export const Popover: React.FC<PopoverProps> & {
   const open = useCallback(() => setOpen(true), [setOpen]);
   const close = useCallback(() => setOpen(false), [setOpen]);
   const toggle = useCallback(() => setOpen(!isOpen), [setOpen, isOpen]);
+  const handleEscape = useCallback(() => {
+    close();
+    triggerRef.current?.focus();
+  }, [close]);
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const handler = (e: MouseEvent) => {
-      const target = e.target as Node;
-
-      if (!triggerRef.current?.contains(target) && !contentRef.current?.contains(target)) {
-        close();
-      }
-    };
-
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [isOpen, close]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        close();
-        triggerRef.current?.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [isOpen, close]);
+  useDismissableLayer({
+    open: isOpen,
+    primaryRef: triggerRef,
+    secondaryRef: contentRef,
+    onOutsidePointerDown: close,
+    onEscape: handleEscape,
+  });
 
   return (
     <PopoverContext.Provider

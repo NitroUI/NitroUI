@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import clsx from "../../utils/clsx";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { useFloatingPanel } from "../../utils/useFloatingPanel";
+import { useDismissableLayer } from "../../utils/useDismissableLayer";
 import { type Variant } from "../theme";
 
 type SelectOption = {
@@ -61,6 +62,16 @@ const Select: React.FC<SelectProps> = ({
     setIsOpen(false);
     triggerRef.current?.focus();
   }, [triggerRef]);
+  const handleOutsidePointerDown = useCallback(() => setIsOpen(false), []);
+  const handleEscape = useCallback(
+    (event: KeyboardEvent) => {
+      if (!event.defaultPrevented) {
+        event.preventDefault();
+        closeAndFocusTrigger();
+      }
+    },
+    [closeAndFocusTrigger],
+  );
 
   const selectOptionAtIndex = (index: number) => {
     const option = options[index];
@@ -123,34 +134,13 @@ const Select: React.FC<SelectProps> = ({
     }
   };
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const onPointerDown = (e: MouseEvent) => {
-      const target = e.target as Node;
-
-      if (!triggerRef.current?.contains(target) && !panelRef.current?.contains(target)) {
-        setIsOpen(false);
-      }
-    };
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !event.defaultPrevented) {
-        event.preventDefault();
-        closeAndFocusTrigger();
-      }
-    };
-
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKey);
-
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [isOpen, panelRef, triggerRef, closeAndFocusTrigger]);
+  useDismissableLayer({
+    open: isOpen,
+    primaryRef: triggerRef,
+    secondaryRef: panelRef,
+    onOutsidePointerDown: handleOutsidePointerDown,
+    onEscape: handleEscape,
+  });
 
   useEffect(() => {
     return () => {

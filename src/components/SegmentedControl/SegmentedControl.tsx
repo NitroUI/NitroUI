@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import clsx from "../../utils/clsx";
+import { getNextRovingIndex } from "../../utils/keyboard";
 
 export interface SegmentedItem {
   id: string;
@@ -24,21 +25,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (items.length === 0) {
-      return;
-    }
-
-    let nextIndex: number | null = null;
-
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      nextIndex = (index + 1) % items.length;
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      nextIndex = (index - 1 + items.length) % items.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = items.length - 1;
-    }
+    const nextIndex = getNextRovingIndex(event.key, index, items.length);
 
     if (nextIndex === null) {
       return;

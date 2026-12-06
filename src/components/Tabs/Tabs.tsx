@@ -1,6 +1,7 @@
 import React, { useId, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle, Circle, HelpCircle, Info, XCircle } from "lucide-react";
 import { type Variant } from "../theme";
+import { getNextRovingIndex } from "../../utils/keyboard";
 
 type TabItem = {
   id: string;
@@ -59,21 +60,7 @@ const Tabs: React.FC<TabsProps> = ({
   };
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (items.length === 0) {
-      return;
-    }
-
-    let nextIndex: number | null = null;
-
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      nextIndex = (index + 1) % items.length;
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      nextIndex = (index - 1 + items.length) % items.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = items.length - 1;
-    }
+    const nextIndex = getNextRovingIndex(event.key, index, items.length);
 
     if (nextIndex === null) {
       return;

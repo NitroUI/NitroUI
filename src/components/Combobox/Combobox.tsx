@@ -1,6 +1,7 @@
-import React, { useState, useRef, useEffect, useId, useCallback } from "react";
+import React, { useState, useRef, useId, useCallback } from "react";
 import clsx from "../../utils/clsx";
 import { Check, ChevronDown, Search, X } from "lucide-react";
+import { useDismissableLayer } from "../../utils/useDismissableLayer";
 
 export interface ComboboxOption {
   value: string;
@@ -83,6 +84,10 @@ export const Combobox: React.FC<ComboboxProps> = ({
     setQuery("");
     triggerRef.current?.focus();
   }, []);
+  const handleOutsidePointerDown = useCallback(() => {
+    setIsOpen(false);
+    setQuery("");
+  }, []);
 
   const handleSelect = (opt: ComboboxOption) => {
     if (opt.disabled) {
@@ -100,36 +105,12 @@ export const Combobox: React.FC<ComboboxProps> = ({
     onChange?.(null);
   };
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const handler = (e: MouseEvent) => {
-      if (!containerRef.current?.contains(e.target as Node)) {
-        setIsOpen(false);
-        setQuery("");
-      }
-    };
-
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        close();
-      }
-    };
-
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [isOpen, close]);
+  useDismissableLayer({
+    open: isOpen,
+    primaryRef: containerRef,
+    onOutsidePointerDown: handleOutsidePointerDown,
+    onEscape: close,
+  });
 
   return (
     <div className={clsx("relative w-full", className)} ref={containerRef}>

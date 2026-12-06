@@ -1,8 +1,8 @@
-import React, { useEffect, useId, useRef } from "react";
+import React, { useCallback, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { Size } from "../../type/common";
 import { X } from "lucide-react";
-import { focusFirst, trapFocus } from "../../utils/focus";
+import { useFocusTrap } from "../../utils/useFocusTrap";
 
 interface ModalProps {
   isOpen: boolean;
@@ -35,40 +35,9 @@ const Modal: React.FC<ModalProps> = ({
   const titleId = useId();
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  const handleEscape = useCallback(() => onCloseRef.current(), []);
 
-  useEffect(() => {
-    if (!isOpen || typeof document === "undefined") {
-      return;
-    }
-
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    const dialog = dialogRef.current;
-
-    if (dialog) {
-      focusFirst(dialog, dialog);
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (!dialogRef.current) {
-        return;
-      }
-
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onCloseRef.current();
-        return;
-      }
-
-      trapFocus(dialogRef.current, event);
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      previouslyFocused?.focus?.();
-    };
-  }, [isOpen]);
+  useFocusTrap({ open: isOpen, containerRef: dialogRef, onEscape: handleEscape });
 
   if (!isOpen) {
     return null;

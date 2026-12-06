@@ -1,6 +1,7 @@
-import React, { useState, useRef, useEffect, useId } from "react";
+import React, { useState, useRef, useId, useCallback } from "react";
 import clsx from "../../utils/clsx";
 import { ChevronLeft, ChevronRight, Calendar, X } from "lucide-react";
+import { useDismissableLayer } from "../../utils/useDismissableLayer";
 
 export type DatePickerMode = "single" | "range";
 
@@ -90,6 +91,11 @@ export const DatePicker: React.FC<DatePickerProps> = ({
 
   const [rangeAnchor, setRangeAnchor] = useState<Date | null>(null);
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
+  const handleOutsidePointerDown = useCallback(() => setIsOpen(false), []);
+  const handleEscape = useCallback(() => {
+    setIsOpen(false);
+    triggerRef.current?.focus();
+  }, []);
 
   const isSingle = mode === "single";
   const single = isSingle ? (value as Date | null | undefined) : null;
@@ -105,36 +111,12 @@ export const DatePicker: React.FC<DatePickerProps> = ({
           .join(" → ")
       : "";
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const handler = (e: MouseEvent) => {
-      if (!containerRef.current?.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [isOpen]);
+  useDismissableLayer({
+    open: isOpen,
+    primaryRef: containerRef,
+    onOutsidePointerDown: handleOutsidePointerDown,
+    onEscape: handleEscape,
+  });
 
   const prevMonth = () => {
     if (viewMonth === 0) {

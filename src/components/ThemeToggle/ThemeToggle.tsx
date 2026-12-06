@@ -3,6 +3,7 @@ import clsx from "../../utils/clsx";
 import { Moon, Palette, Sun, Zap } from "lucide-react";
 import type { Size } from "../../type/common";
 import { useSlidingIndicator } from "../../utils/useSlidingIndicator";
+import { getNextRovingIndex } from "../../utils/keyboard";
 import { startThemeTransition } from "../../utils/themeTransition";
 import { THEME_META, useTheme, type Theme } from "./useTheme";
 
@@ -57,17 +58,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const currentIndex = list.findIndex((id) => id === theme);
-    let nextIndex: number | null = null;
-
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      nextIndex = (currentIndex + 1) % list.length;
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      nextIndex = (currentIndex - 1 + list.length) % list.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = list.length - 1;
-    }
+    const nextIndex = getNextRovingIndex(event.key, currentIndex, list.length);
 
     if (nextIndex === null) {
       return;
