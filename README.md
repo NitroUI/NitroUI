@@ -7,8 +7,8 @@ A modern React component library built with TypeScript and Tailwind CSS. Designe
 <img width="1855" height="982" alt="NitroUI component library preview" src="https://github.com/user-attachments/assets/9e065a56-6488-4bec-b017-c2605ef44fbc" />
 
 [![npm version](https://img.shields.io/npm/v/@nitrobrain/ui)](https://www.npmjs.com/package/@nitrobrain/ui)
+[![downloads](https://img.shields.io/npm/dt/@nitrobrain/ui)](https://www.npmjs.com/package/@nitrobrain/ui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
 ---
 
 ## Why NitroUI?
