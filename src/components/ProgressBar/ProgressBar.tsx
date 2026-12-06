@@ -7,6 +7,7 @@ export interface ProgressBarProps {
   value: number;
   max?: number;
   showLabel?: boolean;
+  label?: string;
   variant?: ProgressVariant;
   className?: string;
 }
@@ -22,6 +23,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   value,
   max = 100,
   showLabel = true,
+  label = "Progress",
   variant = "primary",
   className = "",
 }) => {
@@ -32,15 +34,19 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
     <div className={clsx("w-full", className)}>
       {showLabel && (
         <div className="mb-2 flex items-baseline justify-between">
-          <span className="ui-caption">Progress</span>
-          <span className="ui-meta text-fg-soft">{percent}%</span>
+          <span className="ui-caption">{label}</span>
+          <span aria-hidden="true" className="ui-meta text-fg-soft">
+            {percent}%
+          </span>
         </div>
       )}
       <div
         role="progressbar"
+        aria-label={label}
         aria-valuenow={safeValue}
         aria-valuemin={0}
         aria-valuemax={max}
+        aria-valuetext={`${percent}%`}
         className="relative h-1.5 w-full overflow-hidden rounded-full bg-overlay/[0.08]"
       >
         <div
