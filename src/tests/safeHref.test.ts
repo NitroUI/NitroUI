@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { safeHref } from "./safeHref";
+import { safeHref } from "../utils/safeHref";
 
 describe("safeHref", () => {
   it("keeps normal links", () => {
