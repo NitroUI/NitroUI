@@ -188,12 +188,16 @@ export function DataTable<T extends Record<string, unknown>>({
         <div className="flex flex-wrap items-center gap-2">
           {searchable && (
             <div className="relative w-full max-w-xs flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle" />
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle"
+              />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => handleSearch(e.target.value)}
                 placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
                 className="ui-control ui-interactive h-9 w-full pl-9 pr-9 text-sm"
               />
               {query && (
@@ -217,8 +221,8 @@ export function DataTable<T extends Record<string, unknown>>({
       )}
 
       <div className="ui-surface w-full min-w-0 overflow-hidden">
-        <div className="overflow-x-auto [contain:inline-size]">
-          <table className="w-full min-w-[640px] border-collapse text-sm">
+        <div className="overflow-x-auto [contain:inline-size]" aria-busy={loading || undefined}>
+          <table aria-label="Data table" className="w-full min-w-[640px] border-collapse text-sm">
             <thead className="bg-inset">
               <tr className="border-b border-line">
                 {selectable && (
@@ -375,7 +379,7 @@ export function DataTable<T extends Record<string, unknown>>({
               </select>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="ui-meta mr-1">
+              <span className="ui-meta mr-1" aria-live="polite">
                 {sorted.length === 0
                   ? "0"
                   : `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, sorted.length)}`}{" "}
