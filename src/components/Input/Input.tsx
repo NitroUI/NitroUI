@@ -1,10 +1,13 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { Eye, EyeOff, Search, X } from "lucide-react";
 import type { Size } from "../../type/common";
 
 type Variant = "default" | "outlined" | "filled";
 
-interface InputProps {
+export interface InputProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "type" | "size" | "value" | "onChange" | "placeholder"
+> {
   type?: "text" | "password" | "search" | "email" | "number";
   variant?: Variant;
   size?: Size;
@@ -28,7 +31,7 @@ const variantStyles: Record<Variant, string> = {
 
 const sizeStyles: Record<Size, string> = {
   sm: "h-8 px-3 text-[13px]",
-  md: "h-10 px-3.5 text-sm",
+  md: "h-12 px-3.5 text-sm",
   lg: "h-12 px-4 text-[15px]",
 };
 
@@ -44,10 +47,14 @@ const Input: React.FC<InputProps> = ({
   error = false,
   errorMessage,
   className = "",
-  id,
+  id: propId,
   clearable = false,
+  ...rest
 }) => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
+  const generatedId = useId();
+  const id = propId ?? generatedId;
+  const errorId = `${id}-error`;
 
   const isPassword = type === "password";
   const isSearch = type === "search";
@@ -72,7 +79,10 @@ const Input: React.FC<InputProps> = ({
       )}
       <div className="relative flex items-center">
         {isSearch && (
-          <Search className="pointer-events-none absolute left-3 h-4 w-4 text-fg-subtle" />
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 h-4 w-4 text-fg-subtle"
+          />
         )}
 
         <input
@@ -82,20 +92,29 @@ const Input: React.FC<InputProps> = ({
           onChange={onChange}
           placeholder={placeholder}
           disabled={disabled}
+          aria-invalid={error || undefined}
+          aria-describedby={error && errorMessage ? errorId : undefined}
           className={`w-full appearance-none ${variantStyles[variant]} ${sizeStyles[size]} ${
             error ? "!border-danger/40 focus:!ring-danger/10" : ""
           } ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${
             isSearch ? "pl-9" : ""
-          } ${className}`}
+          } ${(isPassword && value) || (clearable && value && !isPassword) ? "pr-10" : ""} ${className}`}
+          {...rest}
         />
 
         {isPassword && value && (
           <button
             type="button"
             onClick={() => setShowPassword((shown) => !shown)}
-            className="absolute right-3 rounded-md p-0.5 text-fg-subtle hover:text-fg ui-press"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+            className="absolute right-1 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md text-fg-subtle hover:text-fg ui-interactive ui-focus"
           >
-            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            {showPassword ? (
+              <EyeOff aria-hidden="true" className="h-4 w-4" />
+            ) : (
+              <Eye aria-hidden="true" className="h-4 w-4" />
+            )}
           </button>
         )}
 
@@ -103,14 +122,19 @@ const Input: React.FC<InputProps> = ({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 rounded-md p-0.5 text-fg-subtle hover:bg-overlay/10 hover:text-fg ui-press"
+            aria-label="Clear input"
+            className="absolute right-1 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md text-fg-subtle hover:bg-overlay/10 hover:text-fg ui-interactive ui-focus"
           >
-            <X className="h-4 w-4" />
+            <X aria-hidden="true" className="h-4 w-4" />
           </button>
         )}
       </div>
 
-      {error && errorMessage && <p className="mt-1.5 text-xs text-danger">{errorMessage}</p>}
+      {error && errorMessage && (
+        <p id={errorId} role="alert" className="mt-1.5 text-xs text-danger">
+          {errorMessage}
+        </p>
+      )}
     </div>
   );
 };
