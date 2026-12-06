@@ -55,7 +55,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, separator, clas
           return (
             <li key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
               {renderItemContent(item, isLast)}
-              {!isLast && (separator ?? <span className="text-fg-faint">/</span>)}
+              {!isLast &&
+                (separator ?? (
+                  <span aria-hidden="true" className="text-fg-faint">
+                    /
+                  </span>
+                ))}
             </li>
           );
         })}
