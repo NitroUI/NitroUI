@@ -118,7 +118,7 @@ You can change themes using the `data-theme` attribute, `ThemeToggle` component,
 import { ThemeToggle, useTheme } from "@nitrobrain/ui";
 
 function Header() {
-  return <ThemeToggle mode="dropdown" placement="top" />;
+  return <ThemeToggle />;
 }
 
 function DarkModeButton() {
@@ -254,12 +254,12 @@ NitroUI provides components for common interface patterns, organized into the fo
 
 ### Interactive
 
-| Component     | Description                                |
-| ------------- | ------------------------------------------ |
-| `Accordion`   | Expandable content sections                |
-| `Carousel`    | Image and content slideshow                |
-| `SpeedDial`   | Floating action menu                       |
-| `ThemeToggle` | Multi-theme segmented or dropdown switcher |
+| Component     | Description                    |
+| ------------- | ------------------------------ |
+| `Accordion`   | Expandable content sections    |
+| `Carousel`    | Image and content slideshow    |
+| `SpeedDial`   | Floating action menu           |
+| `ThemeToggle` | Multi-theme segmented switcher |
 
 ### Miscellaneous
 
