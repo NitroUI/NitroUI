@@ -42,6 +42,8 @@ export const TagInput: React.FC<TagInputProps> = ({
   const generatedId = useId();
   const id = propId ?? generatedId;
   const inputRef = useRef<HTMLInputElement>(null);
+  const descriptionId = description ? `${id}-description` : undefined;
+  const errorId = `${id}-error`;
 
   const [internalTags, setInternalTags] = useState<TagInputTag[]>([]);
   const isControlled = controlledTags !== undefined;
@@ -119,7 +121,11 @@ export const TagInput: React.FC<TagInputProps> = ({
           {label}
         </label>
       )}
-      {description && <p className="mb-1.5 text-xs text-fg-muted">{description}</p>}
+      {description && (
+        <p id={descriptionId} className="mb-1.5 text-xs text-fg-muted">
+          {description}
+        </p>
+      )}
 
       <div
         onClick={() => inputRef.current?.focus()}
@@ -157,30 +163,44 @@ export const TagInput: React.FC<TagInputProps> = ({
           </span>
         ))}
 
-        {!atMax && (
-          <input
-            ref={inputRef}
-            id={id}
-            type="text"
-            value={inputValue}
-            onChange={handleChange}
-            onKeyDown={handleKeyDown}
-            onFocus={() => setFocused(true)}
-            onBlur={() => {
-              setFocused(false);
-              addTag(inputValue);
-            }}
-            disabled={disabled}
-            placeholder={tags.length === 0 ? placeholder : ""}
-            className="flex-1 min-w-[80px] bg-transparent text-sm text-fg placeholder:text-fg-subtle outline-none"
-          />
-        )}
+        <input
+          ref={inputRef}
+          id={id}
+          type="text"
+          value={inputValue}
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+          onFocus={() => setFocused(true)}
+          onBlur={() => {
+            setFocused(false);
+            addTag(inputValue);
+          }}
+          disabled={disabled}
+          readOnly={atMax}
+          aria-invalid={error || undefined}
+          aria-describedby={
+            [descriptionId, error && errorMessage ? errorId : undefined]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
+          placeholder={tags.length === 0 ? placeholder : ""}
+          className="flex-1 min-w-[80px] bg-transparent text-sm text-fg placeholder:text-fg-subtle outline-none"
+        />
       </div>
 
       <div className="mt-1 flex items-center justify-between">
-        {error && errorMessage ? <p className="text-xs text-danger">{errorMessage}</p> : <span />}
+        {error && errorMessage ? (
+          <p id={errorId} role="alert" className="text-xs text-danger">
+            {errorMessage}
+          </p>
+        ) : (
+          <span />
+        )}
         {maxTags && (
-          <span className={clsx("ui-meta", atMax ? "text-danger" : "text-fg-subtle")}>
+          <span
+            aria-live="polite"
+            className={clsx("ui-meta", atMax ? "text-danger" : "text-fg-subtle")}
+          >
             {tags.length}/{maxTags}
           </span>
         )}
