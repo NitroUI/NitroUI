@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useId, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle, Circle, HelpCircle, Info, XCircle } from "lucide-react";
 import { variantStyles, type Variant } from "../theme";
 
@@ -64,6 +64,8 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
   className = "",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const getDirectionStyles = () => {
     switch (direction) {
@@ -95,14 +97,34 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
   };
 
   return (
-    <div className={`relative ${className}`}>
+    <div
+      className={`relative ${className}`}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isOpen) {
+          event.preventDefault();
+          setIsOpen(false);
+          triggerRef.current?.focus();
+        }
+      }}
+    >
       <button
+        ref={triggerRef}
+        type="button"
         className={`h-12 w-12 rounded-2xl ${variants[variant].filled} flex items-center justify-center ui-interactive ui-press ui-focus transition-transform duration-300 ${
           isOpen ? "rotate-45" : ""
         }`}
         onClick={() => setIsOpen((prev) => !prev)}
+        aria-label={isOpen ? "Close actions" : "Open actions"}
+        aria-expanded={isOpen}
+        aria-controls={menuId}
       >
-        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg
+          aria-hidden="true"
+          className="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -113,6 +135,11 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
       </button>
 
       <div
+        id={menuId}
+        role="group"
+        aria-label="Actions"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
         className={`absolute ${getDirectionStyles()} transition-[transform,opacity] duration-200 ${
           isOpen
             ? "opacity-100 translate-x-0 translate-y-0"
@@ -122,6 +149,7 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
         {actions.map((action, index) => (
           <button
             key={action.id}
+            type="button"
             className={`ui-elevated flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-fg-soft hover:text-fg hover:bg-elevated-2 ui-interactive ui-press opacity-0 ${
               isOpen ? "opacity-100" : ""
             }`}
@@ -129,9 +157,10 @@ const SpeedDial: React.FC<SpeedDialProps> = ({
             onClick={() => {
               action.onClick();
               setIsOpen(false);
+              triggerRef.current?.focus();
             }}
           >
-            <action.icon className="h-4 w-4 text-fg-subtle" />
+            <action.icon aria-hidden="true" className="h-4 w-4 text-fg-subtle" />
             <span className="text-sm">{action.label}</span>
           </button>
         ))}
