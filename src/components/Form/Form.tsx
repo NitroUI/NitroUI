@@ -52,7 +52,14 @@ export const FormLabel: React.FC<FormLabelProps> = ({
     {...rest}
   >
     {children}
-    {required && <span className="text-danger text-xs">*</span>}
+    {required && (
+      <>
+        <span aria-hidden="true" className="text-danger text-xs">
+          *
+        </span>
+        <span className="sr-only">(required)</span>
+      </>
+    )}
     {optional && <span className="ui-meta font-normal">optional</span>}
   </label>
 );
@@ -85,7 +92,14 @@ export const FormMessage: React.FC<FormMessageProps> = ({
   children,
   variant = "error",
   className = "",
-}) => <p className={clsx("text-xs font-medium", messageStyles[variant], className)}>{children}</p>;
+}) => (
+  <p
+    role={variant === "error" ? "alert" : undefined}
+    className={clsx("text-xs font-medium", messageStyles[variant], className)}
+  >
+    {children}
+  </p>
+);
 
 export interface FormSectionProps {
   title?: string;
