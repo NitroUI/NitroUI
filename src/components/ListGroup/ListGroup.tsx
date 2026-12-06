@@ -28,6 +28,7 @@ export const ListGroup: React.FC<ListGroupProps> = ({
           <button
             type="button"
             onClick={() => onSelect?.(item.id)}
+            aria-current={active ? "true" : undefined}
             className={clsx(
               "w-full rounded-xl border px-3.5 py-2.5 text-left ui-interactive ui-focus",
               active ? "ui-active" : "border-transparent hover:bg-overlay/[0.03]",
