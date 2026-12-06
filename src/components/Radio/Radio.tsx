@@ -101,6 +101,7 @@ export const Radio: React.FC<RadioProps> = ({
   const ctx = useContext(RadioGroupContext);
   const generatedId = useId();
   const id = propId ?? generatedId;
+  const descriptionId = description ? `${id}-description` : undefined;
 
   const isChecked = ctx ? ctx.value === value : false;
   const name = ctx?.name ?? "";
@@ -142,6 +143,7 @@ export const Radio: React.FC<RadioProps> = ({
           value={value}
           checked={isChecked}
           disabled={disabled}
+          aria-describedby={descriptionId}
           onChange={handleChange}
           className="sr-only"
         />
@@ -156,7 +158,10 @@ export const Radio: React.FC<RadioProps> = ({
             </span>
           )}
           {description && (
-            <span className={clsx("text-fg-subtle mt-0.5", sizeStyles[size].desc)}>
+            <span
+              id={descriptionId}
+              className={clsx("text-fg-subtle mt-0.5", sizeStyles[size].desc)}
+            >
               {description}
             </span>
           )}
