@@ -1,4 +1,12 @@
-import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from "react";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  createContext,
+  useContext,
+  useId,
+} from "react";
 import clsx from "../../utils/clsx";
 
 type PopoverPlacement =
@@ -24,6 +32,8 @@ interface PopoverContextValue {
   toggle: () => void;
   triggerRef: React.RefObject<HTMLElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
+  contentId: string;
+  ariaLabel?: string;
   placement?: PopoverPlacement;
 }
 
@@ -37,6 +47,7 @@ export interface PopoverProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   offset?: number;
+  ariaLabel?: string;
   className?: string;
 }
 
@@ -50,6 +61,7 @@ export const Popover: React.FC<PopoverProps> & {
   defaultOpen = false,
   open: controlledOpen,
   onOpenChange,
+  ariaLabel,
   className = "",
 }) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
@@ -58,6 +70,7 @@ export const Popover: React.FC<PopoverProps> & {
 
   const triggerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const contentId = useId();
 
   const setOpen = useCallback(
     (val: boolean) => {
@@ -99,6 +112,7 @@ export const Popover: React.FC<PopoverProps> & {
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         close();
+        triggerRef.current?.focus();
       }
     };
 
@@ -108,7 +122,17 @@ export const Popover: React.FC<PopoverProps> & {
 
   return (
     <PopoverContext.Provider
-      value={{ isOpen, open, close, toggle, triggerRef, contentRef, placement: rootPlacement }}
+      value={{
+        isOpen,
+        open,
+        close,
+        toggle,
+        triggerRef,
+        contentRef,
+        contentId,
+        ariaLabel,
+        placement: rootPlacement,
+      }}
     >
       <div
         className={clsx("relative inline-flex", className)}
@@ -144,6 +168,8 @@ const PopoverTriggerComponent: React.FC<PopoverTriggerProps> = ({ children }) =>
       ctx.toggle();
     },
     "aria-expanded": ctx.isOpen,
+    "aria-haspopup": "dialog",
+    "aria-controls": ctx.isOpen ? ctx.contentId : undefined,
   } as never);
 };
 
@@ -190,8 +216,14 @@ const PopoverContent: React.FC<PopoverContentProps> = ({
   const content = (
     <div
       ref={ctx.contentRef}
+      id={ctx.contentId}
       role="dialog"
-      className={clsx("absolute z-50 min-w-[200px]", placementStyles[resolvedPlacement])}
+      aria-label={ctx.ariaLabel ?? "Popover"}
+      tabIndex={-1}
+      className={clsx(
+        "absolute z-50 min-w-[200px] outline-none",
+        placementStyles[resolvedPlacement],
+      )}
     >
       <div
         className={clsx(
