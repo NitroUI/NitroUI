@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 import clsx from "../../utils/clsx";
 import { type Variant } from "../theme";
 import type { Size } from "../../type/common";
@@ -64,28 +64,33 @@ const Switch: React.FC<SwitchProps> = ({
 }) => {
   const g = geometry[size];
   const travel = g.w - 2 - g.knob - g.inset * 2;
+  const labelId = useId();
 
   return (
-    <div className={clsx("inline-flex items-center gap-2.5", disabled && "opacity-50")}>
+    <label
+      className={clsx(
+        "inline-flex items-center gap-2.5",
+        disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
+      )}
+    >
       {label && (
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => onChange(!checked)}
+        <span
+          id={labelId}
           className={clsx(
             "text-[13px] font-medium tracking-tight transition-colors",
-            disabled ? "cursor-not-allowed text-fg-subtle" : "text-fg-soft hover:text-fg",
+            disabled ? "text-fg-subtle" : "text-fg-soft",
           )}
         >
           {label}
-        </button>
+        </span>
       )}
       <button
         type="button"
         id={id}
         role="switch"
         aria-checked={checked}
-        aria-label={label ?? "Switch"}
+        aria-labelledby={label ? labelId : undefined}
+        aria-label={label ? undefined : "Switch"}
         disabled={disabled}
         onClick={() => !disabled && onChange(!checked)}
         style={
@@ -129,7 +134,7 @@ const Switch: React.FC<SwitchProps> = ({
           )}
         />
       </button>
-    </div>
+    </label>
   );
 };
 
