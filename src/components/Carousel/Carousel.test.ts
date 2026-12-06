@@ -20,6 +20,34 @@ describe("Carousel", () => {
     expect(track).toHaveStyle({ transform: "translateX(-100%)" });
   });
 
+  it("keeps auto-slide paused while focus remains inside the carousel", () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout"] });
+    render(
+      React.createElement(Carousel, {
+        items: ["one", "two"].map((key) => React.createElement("div", { key }, key)),
+        autoSlide: true,
+        autoSlideInterval: 1000,
+      }),
+    );
+
+    const carousel = screen.getByRole("region", { name: "Carousel" });
+    const next = screen.getByRole("button", { name: "Next slide" });
+    const previous = screen.getByRole("button", { name: "Previous slide" });
+
+    fireEvent.focus(next);
+    act(() => vi.advanceTimersByTime(1000));
+    fireEvent.focus(previous);
+    fireEvent.mouseEnter(carousel);
+    fireEvent.mouseLeave(carousel);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByText("Slide 1 of 2")).toBeInTheDocument();
+
+    fireEvent.blur(previous, { relatedTarget: document.body });
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByText("Slide 2 of 2")).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
   const renderThree = () =>
     render(
       React.createElement(Carousel, {
@@ -42,7 +70,9 @@ describe("Carousel", () => {
     act(() => vi.advanceTimersByTime(600));
     expect(track).toHaveStyle({ transform: "translateX(-0%)" });
     expect(track.style.transition).toBe("none");
-    expect(screen.getByRole("button", { name: "Go to slide 1" }).className).toContain("w-5");
+    expect(
+      screen.getByRole("button", { name: "Go to slide 1" }).querySelector("span")?.className,
+    ).toContain("w-5");
     vi.useRealTimers();
   });
 
@@ -55,7 +85,9 @@ describe("Carousel", () => {
     expect(track).toHaveStyle({ transform: "translateX(-300%)" });
     act(() => vi.advanceTimersByTime(40));
     expect(track).toHaveStyle({ transform: "translateX(-200%)" });
-    expect(screen.getByRole("button", { name: "Go to slide 3" }).className).toContain("w-5");
+    expect(
+      screen.getByRole("button", { name: "Go to slide 3" }).querySelector("span")?.className,
+    ).toContain("w-5");
     vi.useRealTimers();
   });
 });
