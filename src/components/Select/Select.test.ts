@@ -24,4 +24,39 @@ describe("Select", () => {
     expect(handleSelect).toHaveBeenCalledWith("pro");
     expect(screen.getByRole("button", { name: /pro/i })).toBeInTheDocument();
   });
+
+  it("returns focus to the trigger when Escape closes the listbox", () => {
+    render(
+      React.createElement(Select, {
+        options: [{ id: "basic", label: "Basic" }],
+        ariaLabel: "Plan",
+      }),
+    );
+
+    const trigger = screen.getByRole("button", { name: "Plan" });
+    fireEvent.click(trigger);
+    fireEvent.keyDown(screen.getByRole("option", { name: "Basic" }), { key: "Escape" });
+
+    expect(trigger).toHaveFocus();
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+  });
+
+  it("moves focus through options with arrow keys", () => {
+    render(
+      React.createElement(Select, {
+        options: [
+          { id: "basic", label: "Basic" },
+          { id: "pro", label: "Pro" },
+        ],
+        defaultOptionId: "basic",
+        ariaLabel: "Plan",
+      }),
+    );
+
+    fireEvent.keyDown(screen.getByRole("button", { name: "Plan" }), { key: "ArrowDown" });
+    const basic = screen.getByRole("option", { name: "Basic" });
+    fireEvent.keyDown(basic, { key: "ArrowDown" });
+
+    expect(screen.getByRole("option", { name: "Pro" })).toHaveFocus();
+  });
 });
