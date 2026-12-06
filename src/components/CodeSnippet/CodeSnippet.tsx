@@ -81,7 +81,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
 
         <div className="flex shrink-0 items-center gap-2.5">
           {lines.length > 1 && (
-            <span className="hidden font-mono text-[11px] tabular-nums text-fg-faint sm:inline">
+            <span className="hidden font-mono text-[11px] tabular-nums text-fg-muted sm:inline">
               {lines.length} lines
             </span>
           )}
@@ -123,7 +123,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
               {showLineNumbers && (
                 <span
                   aria-hidden="true"
-                  className="mr-4 w-7 shrink-0 select-none text-right font-mono text-[12px] tabular-nums text-fg-faint"
+                  className="mr-4 w-7 shrink-0 select-none text-right font-mono text-[12px] tabular-nums text-fg-muted"
                 >
                   {lineIndex + 1}
                 </span>
