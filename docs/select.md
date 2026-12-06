@@ -35,6 +35,8 @@ import { Select } from "@nitrobrain/ui";
 - the current selection is shown in the trigger
 - the menu closes after a selection is made
 - the control keeps the form compact while still exposing multiple choices
+- the menu is rendered in a portal and stays anchored to the trigger on scroll and resize, so surrounding `overflow` containers cannot clip it
+- the menu flips above or below the trigger when there is not enough space, and its height is capped to the available viewport space
 
 ## Accessibility
 
