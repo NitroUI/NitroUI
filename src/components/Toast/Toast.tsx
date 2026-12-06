@@ -100,8 +100,8 @@ const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position, onDis
 
   return createPortal(
     <div
-      aria-live="polite"
-      aria-atomic="false"
+      role="region"
+      aria-label="Notifications"
       className={clsx("fixed z-[9999] flex flex-col pointer-events-none", positionStyles[position])}
     >
       {toasts.map((t) => (
@@ -178,8 +178,7 @@ const ToastCard: React.FC<ToastCardProps> = ({ toast, onDismiss, fromTop }) => {
       <div className={clsx("min-h-0", visible ? "overflow-visible" : "overflow-hidden")}>
         <div className={fromTop ? "pb-2" : "pt-2"}>
           <div
-            role="status"
-            aria-live="polite"
+            role={toast.variant === "error" ? "alert" : "status"}
             className={clsx(
               "group pointer-events-auto relative flex w-full items-center gap-3 overflow-hidden",
               "rounded-2xl border border-line-strong bg-elevated/80 px-3.5 py-3 shadow-float backdrop-blur-xl",
