@@ -6,13 +6,15 @@ import { getInitials } from "../../utils/avatar/getInitials";
 
 export const Avatar: React.FC<AvatarProps> = ({
   src,
-  alt = "Avatar",
+  alt = "",
   name,
   size = "md",
   shape = "rounded",
   className = "",
 }) => {
   const initials = getInitials(name);
+  const accessibleName = name ?? alt;
+  const decorative = !accessibleName;
 
   return (
     <div
@@ -22,10 +24,12 @@ export const Avatar: React.FC<AvatarProps> = ({
         shapeStyles[shape],
         className,
       )}
-      aria-label={name ?? alt}
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : accessibleName}
+      aria-hidden={decorative || undefined}
     >
       {src ? (
-        <img src={src} alt={alt} className="h-full w-full object-cover" />
+        <img src={src} alt="" className="h-full w-full object-cover" />
       ) : (
         <span>{initials}</span>
       )}
