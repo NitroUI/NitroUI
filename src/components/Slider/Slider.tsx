@@ -112,7 +112,10 @@ export const Slider: React.FC<SliderProps> = ({
               </label>
             )}
             {showValue && (
-              <span className="ui-meta rounded-md border border-line bg-inset px-1.5 py-0.5 text-fg-soft">
+              <span
+                aria-hidden="true"
+                className="ui-meta rounded-md border border-line bg-inset px-1.5 py-0.5 text-fg-soft"
+              >
                 {formatValue(lo)} – {formatValue(hi)}
               </span>
             )}
@@ -133,6 +136,8 @@ export const Slider: React.FC<SliderProps> = ({
             step={step}
             value={lo}
             disabled={disabled}
+            aria-label={label ? `${label} minimum` : "Minimum value"}
+            aria-valuetext={formatValue(lo)}
             onChange={handleLo}
             className={clsx(
               "absolute w-full appearance-none bg-transparent cursor-pointer range-thumb",
@@ -147,6 +152,8 @@ export const Slider: React.FC<SliderProps> = ({
             step={step}
             value={hi}
             disabled={disabled}
+            aria-label={label ? `${label} maximum` : "Maximum value"}
+            aria-valuetext={formatValue(hi)}
             onChange={handleHi}
             className={clsx(
               "absolute w-full appearance-none bg-transparent cursor-pointer range-thumb",
@@ -191,7 +198,10 @@ export const Slider: React.FC<SliderProps> = ({
             </label>
           )}
           {showValue && (
-            <span className="ui-meta rounded-md border border-line bg-inset px-1.5 py-0.5 text-fg-soft">
+            <span
+              aria-hidden="true"
+              className="ui-meta rounded-md border border-line bg-inset px-1.5 py-0.5 text-fg-soft"
+            >
               {formatValue(single)}
             </span>
           )}
@@ -213,6 +223,7 @@ export const Slider: React.FC<SliderProps> = ({
           step={step}
           value={single}
           disabled={disabled}
+          aria-valuetext={formatValue(single)}
           onChange={handleChange}
           className={clsx(
             "relative w-full appearance-none bg-transparent cursor-pointer range-thumb",
