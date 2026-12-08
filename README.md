@@ -140,18 +140,31 @@ To prevent an initial theme flash before JavaScript loads, add this snippet insi
 
 ```html
 <script>
-(() => {
+  (() => {
     const themes = [
-        "dark", "white", "nitro", "brain", "sakura", "macaron", "sky", "dust",
-        "farcry", "aurora", "volcano", "abyss", "graphite", "arctic", "dusk",
+      "dark",
+      "white",
+      "nitro",
+      "brain",
+      "sakura",
+      "macaron",
+      "sky",
+      "dust",
+      "farcry",
+      "aurora",
+      "volcano",
+      "abyss",
+      "graphite",
+      "arctic",
+      "dusk",
     ];
     try {
-        const saved = localStorage.getItem("nitro-ui-theme");
-        if (saved && themes.includes(saved)) {
-            document.documentElement.dataset.theme = saved;
-        }
+      const saved = localStorage.getItem("nitro-ui-theme");
+      if (saved && themes.includes(saved)) {
+        document.documentElement.dataset.theme = saved;
+      }
     } catch (e) {}
-})();
+  })();
 </script>
 ```
 
