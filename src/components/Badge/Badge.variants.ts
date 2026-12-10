@@ -10,15 +10,6 @@ export const variantStyles: Record<BadgeVariant, string> = {
   info: "text-fg-soft border-info/20 bg-info/[0.08]",
 };
 
-export const dotStyles: Record<BadgeVariant, string> = {
-  neutral: "text-fg-subtle",
-  primary: "text-primary-fg",
-  success: "text-success",
-  warning: "text-warning",
-  danger: "text-danger",
-  info: "text-info",
-};
-
 export const sizeStyles: Record<Size, string> = {
   sm: "h-5 gap-1.5 px-2 text-[11px] [&_svg]:h-3 [&_svg]:w-3",
   md: "h-6 gap-1.5 px-2.5 text-xs [&_svg]:h-3.5 [&_svg]:w-3.5",
