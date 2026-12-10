@@ -8,10 +8,10 @@
   "homepage": "https://github.com/NitroUI/NitroUI#nitroui",
   "repository": {
     "type": "git",
-    "url": "https://github.com/NitroBrain/NitroUI"
+    "url": "https://github.com/NitroUI/NitroUI"
   },
   "bugs": {
-    "url": "https://github.com/NitroBrain/NitroUI/issues"
+    "url": "https://github.com/NitroUI/NitroUI/issues"
   },
   "keywords": [
     "react",
