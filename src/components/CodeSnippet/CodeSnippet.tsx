@@ -61,7 +61,7 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
         className,
       )}
     >
-      <header className="flex h-11 items-center justify-between gap-3 border-b border-line bg-surface/70 px-3.5">
+      <header className="sticky top-0 flex h-10 items-center justify-between gap-3 border-b border-line bg-surface/70 px-3.5 backdrop-blur-md">
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             aria-hidden="true"
