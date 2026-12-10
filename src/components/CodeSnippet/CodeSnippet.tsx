@@ -57,11 +57,11 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
   return (
     <section
       className={clsx(
-        "group/code overflow-hidden rounded-2xl border border-line bg-inset shadow-highlight transition-colors hover:border-line-strong/70",
+        "group/code flex flex-col overflow-hidden rounded-2xl border border-line bg-inset shadow-highlight transition-colors hover:border-line-strong/70",
         className,
       )}
     >
-      <header className="sticky top-0 flex h-10 items-center justify-between gap-3 border-b border-line bg-surface/70 px-3.5 backdrop-blur-md">
+      <header className="relative z-20 flex h-10 shrink-0 items-center justify-between gap-3 border-b border-line bg-surface/70 px-3.5 backdrop-blur-md">
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             aria-hidden="true"
@@ -113,40 +113,46 @@ const CodeSnippet: React.FC<CodeSnippetProps> = ({
         </div>
       </header>
 
-      <pre className="nb-code min-w-0 overflow-x-auto px-4 py-3.5 [contain:inline-size] font-mono text-[13px] leading-6 text-fg-soft">
-        <code>
-          {lines.map((line, lineIndex) => (
-            <span
-              key={lineIndex}
-              className="-mx-2 flex min-w-max rounded-md px-2 transition-colors duration-100 hover:bg-overlay/[0.03]"
+      <div className="min-h-0 flex-1 overflow-auto">
+        <div className="flex w-max min-w-full items-stretch">
+          {showLineNumbers && (
+            <div
+              aria-hidden="true"
+              className="sticky left-0 z-10 min-w-[3.25rem] shrink-0 select-none border-r border-line bg-inset py-3.5 pl-4 pr-4 text-right font-mono text-[12px] leading-6 tabular-nums text-fg-muted"
             >
-              {showLineNumbers && (
-                <span
-                  aria-hidden="true"
-                  className="mr-4 w-7 shrink-0 select-none text-right font-mono text-[12px] tabular-nums text-fg-muted"
-                >
-                  {lineIndex + 1}
-                </span>
-              )}
+              {lines.map((_, lineIndex) => (
+                <div key={lineIndex}>{lineIndex + 1}</div>
+              ))}
+            </div>
+          )}
 
-              <span>
-                {line.map((token, tokenIndex) => (
-                  <span
-                    key={tokenIndex}
-                    style={{
-                      ...(token.htmlStyle as React.CSSProperties),
-                      fontStyle: (token.fontStyle ?? 0) & 1 ? "italic" : undefined,
-                      fontWeight: (token.fontStyle ?? 0) & 2 ? 600 : undefined,
-                    }}
-                  >
-                    {token.content}
+          <pre className="nb-code shrink-0 px-4 py-3.5 font-mono text-[13px] leading-6 text-fg-soft">
+            <code className="block w-max min-w-full">
+              {lines.map((line, lineIndex) => (
+                <span
+                  key={lineIndex}
+                  className="-mx-2 flex min-h-6 min-w-max rounded-md px-2 transition-colors duration-100 hover:bg-overlay/[0.03]"
+                >
+                  <span>
+                    {line.map((token, tokenIndex) => (
+                      <span
+                        key={tokenIndex}
+                        style={{
+                          ...(token.htmlStyle as React.CSSProperties),
+                          fontStyle: (token.fontStyle ?? 0) & 1 ? "italic" : undefined,
+                          fontWeight: (token.fontStyle ?? 0) & 2 ? 600 : undefined,
+                        }}
+                      >
+                        {token.content}
+                      </span>
+                    ))}
                   </span>
-                ))}
-              </span>
-            </span>
-          ))}
-        </code>
-      </pre>
+                </span>
+              ))}
+            </code>
+          </pre>
+        </div>
+      </div>
     </section>
   );
 };
