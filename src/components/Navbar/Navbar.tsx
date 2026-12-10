@@ -224,7 +224,7 @@ const Navbar: React.FC<NavbarProps> = ({
       className={clsx(
         "relative w-full",
         roundedStyles[rounded ?? (floating ? "2xl" : "none")],
-        sticky && !floating && "sticky top-0 z-40",
+        sticky && !floating && "sticky top-0 z-100",
         className,
       )}
     >
