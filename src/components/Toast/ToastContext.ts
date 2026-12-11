@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { ToastItem } from "./Toast.types";
+import type { ToastItem } from "./types";
 
 export interface ToastContextValue {
   toasts: ToastItem[];

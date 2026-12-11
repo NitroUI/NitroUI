@@ -4,37 +4,8 @@ import clsx from "../../utils/clsx";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { useFloatingPanel } from "../../utils/useFloatingPanel";
 import { useDismissableLayer } from "../../utils/useDismissableLayer";
-import { type Variant } from "../theme";
-
-type SelectOption = {
-  id: string;
-  label: string;
-  icon?: React.ElementType;
-};
-
-const accentText: Record<Variant, string> = {
-  primary: "text-primary",
-  white: "text-fg",
-  secondary: "text-fg-soft",
-  success: "text-success",
-  info: "text-info",
-  warning: "text-warning",
-  help: "text-help",
-  danger: "text-danger",
-  text: "text-fg-soft",
-};
-
-type Placement = "top" | "bottom";
-
-interface SelectProps {
-  options: SelectOption[];
-  variant?: Variant;
-  defaultOptionId?: string;
-  className?: string;
-  placement?: Placement;
-  ariaLabel?: string;
-  onOptionSelect?: (id: string) => void;
-}
+import type { SelectProps } from "./types";
+import { accentText } from "./styles";
 
 const Select: React.FC<SelectProps> = ({
   options,

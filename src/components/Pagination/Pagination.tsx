@@ -1,13 +1,7 @@
 import React from "react";
 import clsx from "../../utils/clsx";
 import { Button } from "../Button";
-
-export interface PaginationProps {
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-  className?: string;
-}
+import type { PaginationProps } from "./types";
 
 export const Pagination: React.FC<PaginationProps> = ({
   currentPage,

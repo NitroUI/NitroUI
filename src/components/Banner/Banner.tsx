@@ -1,24 +1,7 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-import { AlertCircle, AlertTriangle, CheckCircle2, Info } from "lucide-react";
-
-type BannerVariant = "info" | "success" | "warning" | "danger";
-
-export interface BannerProps {
-  title: string;
-  description?: string;
-  variant?: BannerVariant;
-  icon?: React.ReactNode;
-  action?: React.ReactNode;
-  className?: string;
-}
-
-const variantIcons: Record<BannerVariant, { color: string; icon: React.ElementType }> = {
-  info: { color: "text-info", icon: Info },
-  success: { color: "text-success", icon: CheckCircle2 },
-  warning: { color: "text-warning", icon: AlertTriangle },
-  danger: { color: "text-danger", icon: AlertCircle },
-};
+import type { BannerProps } from "./types";
+import { variantIcons } from "./styles";
 
 export const Banner: React.FC<BannerProps> = ({
   title,

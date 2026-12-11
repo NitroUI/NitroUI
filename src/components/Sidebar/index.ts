@@ -1,4 +1,3 @@
 export { default as Sidebar } from "./Sidebar";
-export * from "./Sidebar";
-export * from "./Sidebar.types";
-export * from "./Sidebar.variants";
+export * from "./types";
+export * from "./styles";

@@ -1,19 +1,10 @@
 import React, { useCallback, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft } from "lucide-react";
-import { variantStyles, type Variant } from "../theme";
+import { variantStyles } from "../theme";
 import { useDismissableLayer } from "../../utils/useDismissableLayer";
 import { useFocusTrap } from "../../utils/useFocusTrap";
-
-type Direction = "left" | "right" | "top" | "bottom";
-
-interface DrawerProps {
-  children: React.ReactNode;
-  variant?: Variant;
-  direction?: Direction;
-  className?: string;
-  ariaLabel?: string;
-}
+import type { DrawerProps } from "./types";
 
 const Drawer: React.FC<DrawerProps> = ({
   children,

@@ -1,2 +1,2 @@
 export { NotFound } from "./NotFound";
-export type { NotFoundProps, NotFoundLink } from "./NotFound";
+export * from "./types";

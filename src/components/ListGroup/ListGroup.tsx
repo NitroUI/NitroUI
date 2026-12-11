@@ -1,18 +1,6 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-export interface ListGroupItem {
-  id: string;
-  label: string;
-  description?: string;
-}
-
-export interface ListGroupProps {
-  items: ListGroupItem[];
-  activeId?: string;
-  onSelect?: (id: string) => void;
-  className?: string;
-}
+import type { ListGroupProps } from "./types";
 
 export const ListGroup: React.FC<ListGroupProps> = ({
   items,

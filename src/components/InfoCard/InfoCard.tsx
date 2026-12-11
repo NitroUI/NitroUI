@@ -1,7 +1,8 @@
 import React from "react";
 import { Layers } from "lucide-react";
 import { Badge } from "../Badge";
-import type { InfoCardProps } from "./InfoCard.types";
+import type { InfoCardProps } from "./types";
+import { baseStyles } from "./styles";
 import clsx from "../../utils/clsx";
 
 export const InfoCard: React.FC<InfoCardProps> = ({
@@ -11,9 +12,6 @@ export const InfoCard: React.FC<InfoCardProps> = ({
   badgeLabel = "Component documentation",
   badgeIcon = <Layers className="h-3.5 w-3.5" />,
 }) => {
-  const baseStyles: string =
-    "relative overflow-hidden rounded-2xl border border-line bg-surface p-6 xl:p-10";
-
   return (
     <div className={clsx(baseStyles, className)}>
       <div className="relative space-y-4">

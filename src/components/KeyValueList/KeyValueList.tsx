@@ -1,15 +1,6 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-export interface KeyValueItem {
-  key: string;
-  value: React.ReactNode;
-}
-
-export interface KeyValueListProps {
-  items: KeyValueItem[];
-  className?: string;
-}
+import type { KeyValueListProps } from "./types";
 
 export const KeyValueList: React.FC<KeyValueListProps> = ({ items, className = "" }) => (
   <dl className={clsx("ui-surface w-full divide-y divide-line overflow-hidden", className)}>

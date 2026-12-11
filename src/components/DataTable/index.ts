@@ -1,2 +1,2 @@
 export { DataTable } from "./DataTable";
-export type { DataTableColumnDef, DataTableProps } from "./DataTable";
+export * from "./types";

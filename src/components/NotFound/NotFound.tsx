@@ -5,31 +5,7 @@ import { safeHref } from "../../utils/safeHref";
 import { Button } from "../Button";
 import { Kbd } from "../Kbd";
 import { useTheme } from "../ThemeToggle";
-
-export interface NotFoundLink {
-  label: string;
-  href?: string;
-  description?: string;
-  onClick?: () => void;
-}
-
-export interface NotFoundProps {
-  code?: string;
-  title?: string;
-  description?: string;
-  path?: string;
-  showPath?: boolean;
-  homeLabel?: string;
-  homeHref?: string;
-  onHome?: () => void;
-  backLabel?: string;
-  onBack?: () => void;
-  showBack?: boolean;
-  links?: NotFoundLink[];
-  actions?: React.ReactNode;
-  fullScreen?: boolean;
-  className?: string;
-}
+import type { NotFoundProps } from "./types";
 
 export const NotFound: React.FC<NotFoundProps> = ({
   code = "404",

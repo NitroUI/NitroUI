@@ -1,23 +1,7 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-type ProgressVariant = "primary" | "success" | "warning" | "danger";
-
-export interface ProgressBarProps {
-  value: number;
-  max?: number;
-  showLabel?: boolean;
-  label?: string;
-  variant?: ProgressVariant;
-  className?: string;
-}
-
-const variantStyles: Record<ProgressVariant, string> = {
-  primary: "text-primary",
-  success: "text-success",
-  warning: "text-warning",
-  danger: "text-danger",
-};
+import type { ProgressBarProps } from "./types";
+import { variantStyles } from "./styles";
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   value,

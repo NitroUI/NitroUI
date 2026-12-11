@@ -1,13 +1,6 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-export interface PanelProps {
-  title?: string;
-  description?: string;
-  actions?: React.ReactNode;
-  children?: React.ReactNode;
-  className?: string;
-}
+import type { PanelProps } from "./types";
 
 export const Panel: React.FC<PanelProps> = ({
   title,

@@ -1,33 +1,14 @@
 import React, { useCallback } from "react";
 import clsx from "../../utils/clsx";
-import { Moon, Palette, Sun, Zap } from "lucide-react";
-import type { Size } from "../../type/common";
+import { Palette } from "lucide-react";
 import { useSlidingIndicator } from "../../utils/useSlidingIndicator";
 import { getNextRovingIndex } from "../../utils/keyboard";
 import { startThemeTransition } from "../../utils/themeTransition";
 import { THEME_META, useTheme, type Theme } from "./useTheme";
-
-export interface ThemeToggleProps {
-  className?: string;
-  size?: Size;
-  showLabels?: boolean;
-  themes?: Theme[];
-  transitionDuration?: number;
-}
+import type { ThemeToggleProps } from "./types";
+import { sizeStyles, themeIcons } from "./styles";
 
 const DEFAULT_THEMES: Theme[] = ["dark", "white", "nitro"];
-
-const themeIcons: Partial<Record<Theme, React.ElementType>> = {
-  dark: Moon,
-  white: Sun,
-  nitro: Zap,
-};
-
-const sizeStyles: Record<Size, { item: string; icon: string }> = {
-  sm: { item: "h-7 px-2 text-xs", icon: "h-3.5 w-3.5" },
-  md: { item: "h-8 px-2.5 text-[13px]", icon: "h-4 w-4" },
-  lg: { item: "h-10 px-3 text-sm", icon: "h-[18px] w-[18px]" },
-};
 
 export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   className = "",

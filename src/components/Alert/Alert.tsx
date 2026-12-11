@@ -1,27 +1,17 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-import { CircleAlert, CircleCheck, CircleHelp, Info, TriangleAlert, X } from "lucide-react";
-import { AlertSize, type AlertProps, type AlertVariant } from "./Alert.types";
+import { X } from "lucide-react";
+import type { AlertProps } from "./types";
 import {
+  AlertSize,
   alertBodySize,
   alertIconSize,
   alertSurface,
   alertTile,
   alertTileSize,
   alertTitleSize,
-} from "./Alert.variants";
-
-const defaultIcons: Record<AlertVariant, React.ElementType> = {
-  primary: Info,
-  white: Info,
-  secondary: Info,
-  text: Info,
-  info: Info,
-  success: CircleCheck,
-  warning: TriangleAlert,
-  help: CircleHelp,
-  danger: CircleAlert,
-};
+  defaultIcons,
+} from "./styles";
 
 export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (

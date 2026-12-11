@@ -2,14 +2,14 @@ import React, { useState } from "react";
 import clsx from "../../utils/clsx";
 import { ArrowUpRight, Eye, ImageOff } from "lucide-react";
 import formatRelativeTime from "../../utils/date/formatRelativeTime";
-import type { CardProps } from "./Post.types";
+import type { CardProps } from "./types";
 import {
   imageStyles,
   orientationStyles,
   sizeStyles,
   textSizeVariant,
   variantStyles,
-} from "./Post.variants";
+} from "./styles";
 import { formatNumber } from "../../utils/numberFormatter/formatter";
 
 const PostCard: React.FC<CardProps> = ({

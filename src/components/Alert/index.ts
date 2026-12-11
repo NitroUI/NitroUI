@@ -1,2 +1,3 @@
 export { default as Alert } from "./Alert";
-export * from "./Alert.types";
+export { AlertSize } from "./styles";
+export * from "./types";

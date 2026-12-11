@@ -1,8 +1,8 @@
 import React, { useId, useState } from "react";
 import clsx from "../../utils/clsx";
 import { ChevronDown } from "lucide-react";
-import type { AccordionProps } from "./Accordion.types";
-import { variants } from "./Accordion.variants";
+import type { AccordionProps } from "./types";
+import { variants } from "./styles";
 
 const Accordion: React.FC<AccordionProps> = ({
   items,

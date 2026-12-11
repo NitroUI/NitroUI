@@ -1,13 +1,6 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-export interface NumberTickerProps {
-  value: number;
-  label?: string;
-  prefix?: string;
-  suffix?: string;
-  className?: string;
-}
+import type { NumberTickerProps } from "./types";
 
 export const NumberTicker: React.FC<NumberTickerProps> = ({
   value,

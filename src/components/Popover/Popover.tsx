@@ -1,48 +1,15 @@
 import React, { useRef, useState, useCallback, createContext, useContext, useId } from "react";
 import clsx from "../../utils/clsx";
 import { useDismissableLayer } from "../../utils/useDismissableLayer";
-
-type PopoverPlacement =
-  | "top"
-  | "top-start"
-  | "top-end"
-  | "bottom"
-  | "bottom-start"
-  | "bottom-end"
-  | "left"
-  | "left-start"
-  | "left-end"
-  | "right"
-  | "right-start"
-  | "right-end";
-
-type PopoverTrigger = "click" | "hover";
-
-interface PopoverContextValue {
-  isOpen: boolean;
-  open: () => void;
-  close: () => void;
-  toggle: () => void;
-  triggerRef: React.RefObject<HTMLElement | null>;
-  contentRef: React.RefObject<HTMLDivElement | null>;
-  contentId: string;
-  ariaLabel?: string;
-  placement?: PopoverPlacement;
-}
+import type {
+  PopoverContentProps,
+  PopoverContextValue,
+  PopoverProps,
+  PopoverTriggerProps,
+} from "./types";
+import { placementStyles } from "./styles";
 
 const PopoverContext = createContext<PopoverContextValue | null>(null);
-
-export interface PopoverProps {
-  children: React.ReactNode;
-  placement?: PopoverPlacement;
-  trigger?: PopoverTrigger;
-  defaultOpen?: boolean;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  offset?: number;
-  ariaLabel?: string;
-  className?: string;
-}
 
 export const Popover: React.FC<PopoverProps> & {
   Trigger: typeof PopoverTriggerComponent;
@@ -117,11 +84,6 @@ export const Popover: React.FC<PopoverProps> & {
   );
 };
 
-export interface PopoverTriggerProps {
-  children: React.ReactElement;
-  asChild?: boolean;
-}
-
 const PopoverTriggerComponent: React.FC<PopoverTriggerProps> = ({ children }) => {
   const ctx = useContext(PopoverContext);
 
@@ -143,29 +105,6 @@ const PopoverTriggerComponent: React.FC<PopoverTriggerProps> = ({ children }) =>
     "aria-haspopup": "dialog",
     "aria-controls": ctx.isOpen ? ctx.contentId : undefined,
   } as never);
-};
-
-export interface PopoverContentProps {
-  children: React.ReactNode;
-  placement?: PopoverPlacement;
-  offset?: number;
-  className?: string;
-  arrow?: boolean;
-}
-
-const placementStyles: Record<PopoverPlacement, string> = {
-  top: "bottom-full left-1/2 -translate-x-1/2 mb-2",
-  "top-start": "bottom-full left-0 mb-2",
-  "top-end": "bottom-full right-0 mb-2",
-  bottom: "top-full left-1/2 -translate-x-1/2 mt-2",
-  "bottom-start": "top-full left-0 mt-2",
-  "bottom-end": "top-full right-0 mt-2",
-  left: "right-full top-1/2 -translate-y-1/2 mr-2",
-  "left-start": "right-full top-0 mr-2",
-  "left-end": "right-full bottom-0 mr-2",
-  right: "left-full top-1/2 -translate-y-1/2 ml-2",
-  "right-start": "left-full top-0 ml-2",
-  "right-end": "left-full bottom-0 ml-2",
 };
 
 const PopoverContent: React.FC<PopoverContentProps> = ({

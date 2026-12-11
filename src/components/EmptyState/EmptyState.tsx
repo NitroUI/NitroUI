@@ -1,13 +1,6 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-export interface EmptyStateProps {
-  title: string;
-  description?: string;
-  icon?: React.ReactNode;
-  action?: React.ReactNode;
-  className?: string;
-}
+import type { EmptyStateProps } from "./types";
 
 export const EmptyState: React.FC<EmptyStateProps> = ({
   title,

@@ -2,39 +2,10 @@ import React from "react";
 import clsx from "../../utils/clsx";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "../Button";
-import type { Orientation, Size } from "../../type/common";
+import type { CardProps } from "./types";
+import { bodyPadding, variantStyles } from "./styles";
 
-type Variant = "default" | "glass" | "gradient" | "minimal" | "outlined";
-
-export interface CardProps {
-  title: string;
-  description: string;
-  eyebrow?: string;
-  icon?: React.ReactNode;
-  variant?: Variant;
-  size?: Size;
-  orientation?: Orientation;
-  imageUrl?: string;
-  buttonLabel?: string;
-  onButtonClick?: () => void;
-  className?: string;
-  children?: React.ReactNode;
-}
-
-const variantStyles: Record<Variant, string> = {
-  default: "ui-surface",
-  glass: "border-line-strong bg-surface/95",
-  gradient:
-    "border-line-strong bg-[linear-gradient(125deg,transparent_18%,rgb(from_var(--nb-primary)_r_g_b/0.12)_48%,rgb(from_var(--nb-primary)_r_g_b/0.03)_58%,transparent_80%),linear-gradient(180deg,var(--nb-elevated)_0%,var(--nb-surface)_48%,var(--nb-canvas)_100%)] shadow-[inset_0_1px_0_rgb(from_var(--nb-primary)_r_g_b/0.22)]",
-  minimal: "border-transparent bg-transparent hover:bg-overlay/[0.02]",
-  outlined: "border-line-strong border-dashed bg-transparent",
-};
-
-const bodyPadding: Record<Size, string> = {
-  sm: "p-3",
-  md: "p-4",
-  lg: "p-5",
-};
+export type { CardProps, Variant } from "./types";
 
 const Card: React.FC<CardProps> = ({
   title,
