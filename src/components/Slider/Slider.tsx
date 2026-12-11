@@ -1,40 +1,7 @@
 import React, { useState, useCallback, useId } from "react";
 import clsx from "../../utils/clsx";
-
-type SliderVariant = "default" | "success" | "info" | "warning" | "danger";
-type SliderSize = "sm" | "md" | "lg";
-
-export interface SliderProps {
-  value?: number | [number, number];
-  defaultValue?: number | [number, number];
-  onChange?: (value: number | [number, number]) => void;
-  min?: number;
-  max?: number;
-  step?: number;
-  variant?: SliderVariant;
-  size?: SliderSize;
-  label?: string;
-  showValue?: boolean;
-  formatValue?: (value: number) => string;
-  disabled?: boolean;
-  marks?: boolean | Array<{ value: number; label?: string }>;
-  className?: string;
-  id?: string;
-}
-
-const trackColors: Record<SliderVariant, string> = {
-  default: "bg-primary text-primary",
-  success: "bg-success text-success",
-  info: "bg-info text-info",
-  warning: "bg-warning text-warning",
-  danger: "bg-danger text-danger",
-};
-
-const trackSizes: Record<SliderSize, string> = {
-  sm: "h-1",
-  md: "h-1.5",
-  lg: "h-2",
-};
+import type { SliderProps } from "./types";
+import { trackColors, trackSizes } from "./styles";
 
 function clamp(val: number, min: number, max: number) {
   return Math.min(Math.max(val, min), max);

@@ -1,66 +1,13 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import clsx from "../../utils/clsx";
-import { type Variant } from "../theme";
 import { safeHref } from "../../utils/safeHref";
+import type { BottomNavbarItem, BottomNavbarProps, Rect } from "./types";
+import { accentStyles, EASE, surfaceStyles } from "./styles";
 
-export interface BottomNavbarItem {
-  id: string;
-  label: string;
-  icon: React.ReactNode;
-  href?: string;
-  disabled?: boolean;
-  badge?: number;
-}
-
-export interface BottomNavbarProps {
-  items: BottomNavbarItem[];
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (id: string) => void;
-  onItemClick?: (item: BottomNavbarItem) => void;
-  variant?: Variant;
-  surface?: "glass" | "solid" | "muted";
-  fixed?: boolean;
-  floating?: boolean;
-  safeAreaInset?: boolean;
-  showLabels?: boolean;
-  className?: string;
-  containerClassName?: string;
-  itemClassName?: string;
-  activeItemClassName?: string;
-  iconClassName?: string;
-  labelClassName?: string;
-  ariaLabel?: string;
-}
-
-interface Rect {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-}
+export type { BottomNavbarItem, BottomNavbarProps, Rect } from "./types";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-const accentStyles: Record<Variant, string> = {
-  primary: "text-primary",
-  white: "text-fg",
-  secondary: "text-fg-soft",
-  success: "text-success",
-  info: "text-info",
-  warning: "text-warning",
-  help: "text-help",
-  danger: "text-danger",
-  text: "text-fg",
-};
-
-const surfaceStyles: Record<NonNullable<BottomNavbarProps["surface"]>, string> = {
-  glass: "border-line-strong bg-elevated/80 backdrop-blur-md shadow-float",
-  solid: "ui-elevated",
-  muted: "border-line bg-inset",
-};
-
-const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
 const SLIDE_MS = 420;
 
 const layoutTrack = (track: HTMLElement, activeId: string): Rect | null => {

@@ -1,17 +1,7 @@
 import React from "react";
 import clsx from "../../utils/clsx";
 import { Check } from "lucide-react";
-
-export interface StepperItem {
-  id: string;
-  label: string;
-}
-
-export interface StepperProps {
-  items: StepperItem[];
-  activeStep: number;
-  className?: string;
-}
+import type { StepperProps } from "./types";
 
 export const Stepper: React.FC<StepperProps> = ({ items, activeStep, className = "" }) => (
   <ol className={clsx("flex w-full items-center", className)}>

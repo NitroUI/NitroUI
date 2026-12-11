@@ -1,19 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, ChevronLeft, X, Github, Twitter, Globe, PanelLeft } from "lucide-react";
+import { ChevronDown, ChevronLeft, X, PanelLeft } from "lucide-react";
 import clsx from "../../utils/clsx";
-import type { NavItem, SidebarProps, NavItemBadgeProp, SidebarSocialLink } from "./Sidebar.types";
-import { surfaceStyles, variantThemes } from "./Sidebar.variants";
+import type { NavItem, SidebarProps, NavItemBadgeProp } from "./types";
+import { BREAKPOINTS, defaultSocialsList, surfaceStyles, variantThemes } from "./styles";
 import { safeHref } from "../../utils/safeHref";
 import { useDismissableLayer } from "../../utils/useDismissableLayer";
-
-const defaultSocialsList: SidebarSocialLink[] = [
-  { label: "GitHub", href: "https://github.com", icon: Github },
-  { label: "Twitter", href: "https://twitter.com", icon: Twitter },
-  { label: "Website", href: "https://nitrobrain.dev", icon: Globe },
-];
-
-const BREAKPOINTS = { sm: 640, md: 768, lg: 1024, xl: 1280 } as const;
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(

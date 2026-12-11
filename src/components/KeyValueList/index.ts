@@ -1,1 +1,2 @@
-export * from "./KeyValueList";
+export { KeyValueList } from "./KeyValueList";
+export * from "./types";

@@ -1,13 +1,5 @@
 import { createContext, useContext } from "react";
-
-export type FormVariant = "default" | "filled";
-export type FormSize = "sm" | "md" | "lg";
-
-export interface FormContextValue {
-  variant: FormVariant;
-  size: FormSize;
-  disabled: boolean;
-}
+import type { FormContextValue } from "./types";
 
 export const FormContext = createContext<FormContextValue>({
   variant: "default",

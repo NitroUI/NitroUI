@@ -1,18 +1,9 @@
 import React from "react";
 import { safeHref } from "../../utils/safeHref";
 import clsx from "../../utils/clsx";
+import type { BreadcrumbItem, BreadcrumbsProps } from "./types";
 
-export interface BreadcrumbItem {
-  label: string;
-  href?: string;
-  onClick?: () => void;
-}
-
-export interface BreadcrumbsProps {
-  items: BreadcrumbItem[];
-  separator?: React.ReactNode;
-  className?: string;
-}
+export type { BreadcrumbItem, BreadcrumbsProps } from "./types";
 
 export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, separator, className = "" }) => {
   const renderItemContent = (item: BreadcrumbItem, isLast: boolean) => {

@@ -1,1 +1,2 @@
-export * from "./SegmentedControl";
+export { SegmentedControl } from "./SegmentedControl";
+export * from "./types";

@@ -1,25 +1,9 @@
 import React, { useCallback, useId, useRef } from "react";
 import { createPortal } from "react-dom";
-import type { Size } from "../../type/common";
 import { X } from "lucide-react";
 import { useFocusTrap } from "../../utils/useFocusTrap";
-
-interface ModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  title?: string;
-  ariaLabel?: string;
-  size?: Size;
-  children?: React.ReactNode;
-  className?: string;
-  footer?: React.ReactNode;
-}
-
-const sizeStyles: Record<Size, string> = {
-  sm: "w-full max-w-md",
-  md: "w-full max-w-lg",
-  lg: "w-full max-w-2xl",
-};
+import type { ModalProps } from "./types";
+import { sizeStyles } from "./styles";
 
 const Modal: React.FC<ModalProps> = ({
   isOpen,

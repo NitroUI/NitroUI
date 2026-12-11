@@ -1,14 +1,17 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-import { FormContext, type FormSize, type FormVariant } from "./FormContext";
-
-export interface FormProps extends React.FormHTMLAttributes<HTMLFormElement> {
-  variant?: FormVariant;
-  size?: FormSize;
-  disabled?: boolean;
-  children: React.ReactNode;
-  className?: string;
-}
+import { FormContext } from "./FormContext";
+import type {
+  FormProps,
+  FormGroupProps,
+  FormLabelProps,
+  FormDescriptionProps,
+  FormMessageProps,
+  FormSectionProps,
+  FormRowProps,
+  FormActionsProps,
+} from "./types";
+import { messageStyles, alignStyles } from "./styles";
 
 export const Form: React.FC<FormProps> = ({
   variant = "default",
@@ -25,20 +28,9 @@ export const Form: React.FC<FormProps> = ({
   </FormContext.Provider>
 );
 
-export interface FormGroupProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
 export const FormGroup: React.FC<FormGroupProps> = ({ children, className = "" }) => (
   <div className={clsx("flex flex-col gap-1.5", className)}>{children}</div>
 );
-
-export interface FormLabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {
-  required?: boolean;
-  optional?: boolean;
-  children: React.ReactNode;
-}
 
 export const FormLabel: React.FC<FormLabelProps> = ({
   required,
@@ -64,29 +56,9 @@ export const FormLabel: React.FC<FormLabelProps> = ({
   </label>
 );
 
-export interface FormDescriptionProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
 export const FormDescription: React.FC<FormDescriptionProps> = ({ children, className = "" }) => (
   <p className={clsx("text-xs text-fg-subtle leading-relaxed", className)}>{children}</p>
 );
-
-export type FormMessageVariant = "error" | "success" | "warning" | "info";
-
-export interface FormMessageProps {
-  children: React.ReactNode;
-  variant?: FormMessageVariant;
-  className?: string;
-}
-
-const messageStyles: Record<FormMessageVariant, string> = {
-  error: "text-danger",
-  success: "text-success",
-  warning: "text-warning",
-  info: "text-info",
-};
 
 export const FormMessage: React.FC<FormMessageProps> = ({
   children,
@@ -100,13 +72,6 @@ export const FormMessage: React.FC<FormMessageProps> = ({
     {children}
   </p>
 );
-
-export interface FormSectionProps {
-  title?: string;
-  description?: string;
-  children: React.ReactNode;
-  className?: string;
-}
 
 export const FormSection: React.FC<FormSectionProps> = ({
   title,
@@ -125,28 +90,9 @@ export const FormSection: React.FC<FormSectionProps> = ({
   </div>
 );
 
-export interface FormRowProps {
-  children: React.ReactNode;
-  columns?: 2 | 3 | 4;
-  className?: string;
-}
-
 export const FormRow: React.FC<FormRowProps> = ({ children, columns = 2, className = "" }) => {
   const colClass = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" }[columns];
   return <div className={clsx("grid grid-cols-1 gap-4", colClass, className)}>{children}</div>;
-};
-
-export interface FormActionsProps {
-  children: React.ReactNode;
-  align?: "left" | "center" | "right" | "between";
-  className?: string;
-}
-
-const alignStyles: Record<NonNullable<FormActionsProps["align"]>, string> = {
-  left: "justify-start",
-  center: "justify-center",
-  right: "justify-end",
-  between: "justify-between",
 };
 
 export const FormActions: React.FC<FormActionsProps> = ({

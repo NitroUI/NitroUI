@@ -1,7 +1,7 @@
 import { Check, Copy, FileCode2, Terminal } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import clsx from "../../utils/clsx";
-import type { CodeSnippetProps, ThemedToken, TokenResult } from "./CodeSnippet.types";
+import type { CodeSnippetProps, ThemedToken, TokenResult } from "./types";
 
 const CodeSnippet: React.FC<CodeSnippetProps> = ({
   code,

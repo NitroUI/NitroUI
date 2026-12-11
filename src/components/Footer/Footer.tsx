@@ -1,8 +1,8 @@
 import React from "react";
 import clsx from "../../utils/clsx";
 import { ArrowUpRight } from "lucide-react";
-import type { FooterLink, FooterProps } from "./Footer.types";
-import { statusStyles, variantStyles } from "./Footer.variants";
+import type { FooterLink, FooterProps } from "./types";
+import { statusStyles, variantStyles } from "./styles";
 import { safeHref } from "../../utils/safeHref";
 
 const linkProps = (link: FooterLink) => ({

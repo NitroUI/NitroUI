@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback } from "react";
 import clsx from "../../utils/clsx";
 import {
   ChevronUp,
@@ -14,37 +14,7 @@ import {
 import { Checkbox } from "../Checkbox";
 import { IconButton } from "../IconButton";
 import { Skeleton } from "../Skeleton";
-
-export type DataTableColumnDef<T> = {
-  key: keyof T & string;
-  header: string;
-  sortable?: boolean;
-  width?: string;
-  align?: "left" | "center" | "right";
-  render?: (value: T[keyof T], row: T) => React.ReactNode;
-};
-
-type SortDirection = "asc" | "desc" | null;
-
-export interface DataTableProps<T extends Record<string, unknown>> {
-  columns: DataTableColumnDef<T>[];
-  data: T[];
-  rowKey?: keyof T;
-  selectable?: boolean;
-  selectedRows?: T[];
-  onSelectionChange?: (rows: T[]) => void;
-  searchable?: boolean;
-  searchPlaceholder?: string;
-  searchKeys?: (keyof T)[];
-  pagination?: boolean;
-  pageSize?: number;
-  pageSizeOptions?: number[];
-  striped?: boolean;
-  compact?: boolean;
-  className?: string;
-  emptyMessage?: string;
-  loading?: boolean;
-}
+import type { DataTableColumnDef, DataTableProps, SortDirection } from "./types";
 
 export function DataTable<T extends Record<string, unknown>>({
   columns,

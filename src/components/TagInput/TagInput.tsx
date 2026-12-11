@@ -2,27 +2,7 @@ import React, { useState, useRef, useId } from "react";
 import type { KeyboardEvent } from "react";
 import clsx from "../../utils/clsx";
 import { X } from "lucide-react";
-
-export interface TagInputTag {
-  id: string;
-  label: string;
-}
-
-export interface TagInputProps {
-  value?: TagInputTag[];
-  onChange?: (tags: TagInputTag[]) => void;
-  placeholder?: string;
-  label?: string;
-  description?: string;
-  disabled?: boolean;
-  maxTags?: number;
-  allowDuplicates?: boolean;
-  error?: boolean;
-  errorMessage?: string;
-  separator?: string | string[];
-  className?: string;
-  id?: string;
-}
+import type { TagInputProps, TagInputTag } from "./types";
 
 export const TagInput: React.FC<TagInputProps> = ({
   value: controlledTags,

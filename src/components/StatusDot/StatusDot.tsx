@@ -1,20 +1,7 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-type StatusDotVariant = "online" | "offline" | "away" | "busy";
-
-export interface StatusDotProps {
-  variant?: StatusDotVariant;
-  label?: string;
-  className?: string;
-}
-
-const variantStyles: Record<StatusDotVariant, string> = {
-  online: "text-success",
-  offline: "text-fg-faint",
-  away: "text-warning",
-  busy: "text-danger",
-};
+import type { StatusDotProps } from "./types";
+import { variantStyles } from "./styles";
 
 export const StatusDot: React.FC<StatusDotProps> = ({
   variant = "online",

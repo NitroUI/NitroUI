@@ -1,17 +1,6 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-export interface SimpleTableColumn<T> {
-  key: keyof T;
-  header: string;
-}
-
-export interface SimpleTableProps<T extends Record<string, React.ReactNode>> {
-  columns: SimpleTableColumn<T>[];
-  rows: T[];
-  emptyMessage?: string;
-  className?: string;
-}
+import type { SimpleTableProps } from "./types";
 
 export const SimpleTable = <T extends Record<string, React.ReactNode>>({
   columns,

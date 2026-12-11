@@ -5,80 +5,8 @@ import { Kbd } from "../Kbd";
 import { useSlidingIndicator } from "../../utils/useSlidingIndicator";
 import { useDismissableLayer } from "../../utils/useDismissableLayer";
 import { safeHref } from "../../utils/safeHref";
-import { type Variant } from "../theme";
-import type { BorderRadius } from "../../type/common";
-
-interface NavItem {
-  id: string;
-  label: string;
-  href: string;
-  icon?: React.ElementType | React.ReactNode;
-}
-
-interface NavbarProps {
-  variant?: Variant;
-  surface?: "glass" | "solid" | "muted";
-  rounded?: BorderRadius;
-  floating?: boolean;
-  sticky?: boolean;
-  centerItems?: boolean;
-  items?: NavItem[];
-  activeItemId?: string;
-  onItemClick?: (item: NavItem) => void;
-  logo?: React.ReactNode;
-  startSlot?: React.ReactNode;
-  endSlot?: React.ReactNode;
-  search?: boolean;
-  searchValue?: string;
-  onSearchChange?: (value: string) => void;
-  searchPlaceholder?: string;
-  searchShortcut?: string[] | false;
-  showMobileToggle?: boolean;
-  containerClassName?: string;
-  itemClassName?: string;
-  activeItemClassName?: string;
-  mobileMenuClassName?: string;
-  mobileItemClassName?: string;
-  searchClassName?: string;
-  userMenu?: React.ReactNode;
-  ariaLabel?: string;
-  className?: string;
-}
-
-const accentStyles: Record<Variant, string> = {
-  primary: "text-primary",
-  white: "text-fg",
-  secondary: "text-fg-soft",
-  success: "text-success",
-  info: "text-info",
-  warning: "text-warning",
-  help: "text-help",
-  danger: "text-danger",
-  text: "text-fg",
-};
-
-const dockSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
-  glass:
-    "border border-line-strong bg-elevated/80 backdrop-blur-md shadow-[0_8px_20px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.45))]",
-  solid: "ui-elevated",
-  muted: "border border-line bg-inset",
-};
-
-const barSurfaceStyles: Record<NonNullable<NavbarProps["surface"]>, string> = {
-  glass:
-    "border border-line bg-surface/80 backdrop-blur-md shadow-[0_4px_16px_-6px_rgb(0_0_0/calc(var(--nb-shadow)*0.3))]",
-  solid: "ui-surface",
-  muted: "border border-line bg-inset",
-};
-
-const roundedStyles: Record<BorderRadius, string> = {
-  none: "rounded-none border-x-0 border-t-0",
-  lg: "rounded-lg",
-  xl: "rounded-xl",
-  "2xl": "rounded-2xl",
-  "3xl": "rounded-3xl",
-  full: "rounded-full",
-};
+import type { NavItem, NavbarProps } from "./types";
+import { accentStyles, barSurfaceStyles, dockSurfaceStyles, roundedStyles } from "./styles";
 
 const renderIcon = (icon: NavItem["icon"], className: string) => {
   if (!icon) {

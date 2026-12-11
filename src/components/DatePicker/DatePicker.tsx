@@ -2,40 +2,8 @@ import React, { useState, useRef, useId, useCallback } from "react";
 import clsx from "../../utils/clsx";
 import { ChevronLeft, ChevronRight, Calendar, X } from "lucide-react";
 import { useDismissableLayer } from "../../utils/useDismissableLayer";
-
-export type DatePickerMode = "single" | "range";
-
-export interface DatePickerProps {
-  value?: Date | null | [Date | null, Date | null];
-  onChange?: (value: Date | null | [Date | null, Date | null]) => void;
-  mode?: DatePickerMode;
-  label?: string;
-  placeholder?: string;
-  disabled?: boolean;
-  minDate?: Date;
-  maxDate?: Date;
-  error?: boolean;
-  errorMessage?: string;
-  clearable?: boolean;
-  className?: string;
-  id?: string;
-}
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-const DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+import { DAYS, MONTHS } from "./styles";
+import type { DatePickerProps } from "./types";
 
 function sameDay(a: Date, b: Date) {
   return (

@@ -1,17 +1,6 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-export interface TimelineItem {
-  id: string;
-  title: string;
-  description?: string;
-  timestamp?: string;
-}
-
-export interface TimelineProps {
-  items: TimelineItem[];
-  className?: string;
-}
+import type { TimelineProps } from "./types";
 
 export const Timeline: React.FC<TimelineProps> = ({ items, className = "" }) => (
   <ol className={clsx("relative ms-1 border-s border-dashed border-line-strong", className)}>

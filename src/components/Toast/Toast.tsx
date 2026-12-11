@@ -4,9 +4,9 @@ import { createPortal } from "react-dom";
 import { Bell, CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 
 import { ToastContext } from "./ToastContext";
-import type { ToastItem, ToastPosition, ToastVariant } from "./Toast.types";
+import type { ToastItem, ToastPosition, ToastVariant } from "./types";
 
-export type { ToastItem, ToastPosition, ToastVariant } from "./Toast.types";
+export type { ToastItem, ToastPosition, ToastVariant } from "./types";
 
 const EXIT_MS = 320;
 

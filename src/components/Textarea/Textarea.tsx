@@ -1,44 +1,7 @@
 import React, { useId } from "react";
 import clsx from "../../utils/clsx";
-
-type TextareaSize = "sm" | "md" | "lg";
-type TextareaVariant = "default" | "filled";
-type TextareaResize = "none" | "vertical" | "horizontal" | "both";
-
-export interface TextareaProps extends Omit<
-  React.TextareaHTMLAttributes<HTMLTextAreaElement>,
-  "size"
-> {
-  label?: string;
-  description?: string;
-  error?: boolean;
-  errorMessage?: string;
-  size?: TextareaSize;
-  variant?: TextareaVariant;
-  resize?: TextareaResize;
-  showCount?: boolean;
-  maxLength?: number;
-  className?: string;
-  id?: string;
-}
-
-const variantStyles: Record<TextareaVariant, string> = {
-  default: "ui-control",
-  filled: "ui-control bg-elevated",
-};
-
-const sizeStyles: Record<TextareaSize, string> = {
-  sm: "px-3 py-2 text-sm",
-  md: "px-4 py-2.5 text-sm",
-  lg: "px-4 py-3 text-base",
-};
-
-const resizeStyles: Record<TextareaResize, string> = {
-  none: "resize-none",
-  vertical: "resize-y",
-  horizontal: "resize-x",
-  both: "resize",
-};
+import type { TextareaProps } from "./types";
+import { resizeStyles, sizeStyles, variantStyles } from "./styles";
 
 export const Textarea: React.FC<TextareaProps> = ({
   label,

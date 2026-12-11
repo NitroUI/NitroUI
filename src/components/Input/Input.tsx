@@ -1,39 +1,7 @@
 import React, { useId, useState } from "react";
 import { Eye, EyeOff, Search, X } from "lucide-react";
-import type { Size } from "../../type/common";
-
-type Variant = "default" | "outlined" | "filled";
-
-export interface InputProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  "type" | "size" | "value" | "onChange" | "placeholder"
-> {
-  type?: "text" | "password" | "search" | "email" | "number";
-  variant?: Variant;
-  size?: Size;
-  label?: string;
-  placeholder?: string;
-  value?: string;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  disabled?: boolean;
-  error?: boolean;
-  errorMessage?: string;
-  className?: string;
-  id?: string;
-  clearable?: boolean;
-}
-
-const variantStyles: Record<Variant, string> = {
-  default: "ui-control ui-interactive",
-  outlined: "ui-control ui-interactive bg-transparent shadow-none",
-  filled: "ui-control ui-interactive bg-elevated",
-};
-
-const sizeStyles: Record<Size, string> = {
-  sm: "h-8 px-3 text-[13px]",
-  md: "h-12 px-3.5 text-sm",
-  lg: "h-12 px-4 text-[15px]",
-};
+import type { InputProps } from "./types";
+import { variantStyles, sizeStyles } from "./styles";
 
 const Input: React.FC<InputProps> = ({
   type = "text",

@@ -1,21 +1,7 @@
 import React, { useId, useState } from "react";
 import clsx from "../../utils/clsx";
-
-type TooltipPosition = "top" | "bottom" | "left" | "right";
-
-export interface TooltipProps {
-  content: React.ReactNode;
-  children: React.ReactNode;
-  position?: TooltipPosition;
-  className?: string;
-}
-
-const positionStyles: Record<TooltipPosition, string> = {
-  top: "bottom-full left-1/2 mb-2 -translate-x-1/2",
-  bottom: "top-full left-1/2 mt-2 -translate-x-1/2",
-  left: "right-full top-1/2 mr-2 -translate-y-1/2",
-  right: "left-full top-1/2 ml-2 -translate-y-1/2",
-};
+import type { TooltipProps } from "./types";
+import { positionStyles } from "./styles";
 
 export const Tooltip: React.FC<TooltipProps> = ({
   content,
@@ -28,15 +14,15 @@ export const Tooltip: React.FC<TooltipProps> = ({
 
   const child = React.isValidElement<{ "aria-describedby"?: string }>(children)
     ? React.cloneElement(children, {
-        "aria-describedby": [
-          typeof children.props["aria-describedby"] === "string"
-            ? children.props["aria-describedby"]
-            : "",
-          tooltipId,
-        ]
-          .filter(Boolean)
-          .join(" "),
-      })
+      "aria-describedby": [
+        typeof children.props["aria-describedby"] === "string"
+          ? children.props["aria-describedby"]
+          : "",
+        tooltipId,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    })
     : children;
 
   return (

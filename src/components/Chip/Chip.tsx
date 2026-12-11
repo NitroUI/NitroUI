@@ -1,20 +1,8 @@
 import React from "react";
 import clsx from "../../utils/clsx";
 import { X } from "lucide-react";
-
-type ChipVariant = "filled" | "outlined";
-
-export interface ChipProps {
-  label: string;
-  variant?: ChipVariant;
-  onRemove?: () => void;
-  className?: string;
-}
-
-const variantStyles: Record<ChipVariant, string> = {
-  filled: "ui-active",
-  outlined: "bg-transparent text-fg-soft border border-line-strong hover:border-fg-faint",
-};
+import type { ChipProps } from "./types";
+import { variantStyles } from "./styles";
 
 export const Chip: React.FC<ChipProps> = ({
   label,

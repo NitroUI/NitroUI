@@ -1,22 +1,9 @@
 import React, { createContext, useContext, forwardRef } from "react";
 import clsx from "../../utils/clsx";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
-import type { KbdProps, KbdGroupProps, KbdKey, KbdSize, KbdVariant } from "./Kbd.types";
-import { baseKbdStyles, variantStyles, sizeStyles, KBD_KEY_MAP } from "./Kbd.variants";
-
-interface KbdContextValue {
-  size?: KbdSize;
-  variant?: KbdVariant;
-}
+import type { KbdProps, KbdGroupProps, KbdKey, KbdContextValue } from "./types";
+import { baseKbdStyles, variantStyles, sizeStyles, KBD_KEY_MAP, ARROW_ICONS } from "./styles";
 
 const KbdContext = createContext<KbdContextValue | null>(null);
-
-const ARROW_ICONS: Record<string, React.ElementType> = {
-  "↑": ArrowUp,
-  "↓": ArrowDown,
-  "←": ArrowLeft,
-  "→": ArrowRight,
-};
 
 const isSymbolGlyph = (value: string) =>
   [...value].length === 1 && /[^\p{L}\p{N}\s+\-/.,]/u.test(value);

@@ -1,1 +1,2 @@
-export * from "./BottomNavbar";
+export { BottomNavbar } from "./BottomNavbar";
+export * from "./types";

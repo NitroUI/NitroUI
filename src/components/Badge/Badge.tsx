@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-import type { BadgeProps } from "./Badge.types";
-import { radiusStyles, sizeStyles, variantStyles } from "./Badge.variants";
+import type { BadgeProps } from "./types";
+import { radiusStyles, sizeStyles, variantStyles } from "./styles";
 
 export const Badge: React.FC<BadgeProps> = ({
   children,

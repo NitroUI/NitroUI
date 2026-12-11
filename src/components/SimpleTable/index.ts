@@ -1,1 +1,2 @@
-export * from "./SimpleTable";
+export { SimpleTable } from "./SimpleTable";
+export * from "./types";

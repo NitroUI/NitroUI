@@ -1,13 +1,6 @@
 import React from "react";
 import clsx from "../../utils/clsx";
-
-type DividerOrientation = "horizontal" | "vertical";
-
-export interface DividerProps {
-  orientation?: DividerOrientation;
-  label?: string;
-  className?: string;
-}
+import type { DividerProps } from "./types";
 
 export const Divider: React.FC<DividerProps> = ({
   orientation = "horizontal",

@@ -1,19 +1,7 @@
 import React, { useRef } from "react";
 import clsx from "../../utils/clsx";
 import { getNextRovingIndex } from "../../utils/keyboard";
-
-export interface SegmentedItem {
-  id: string;
-  label: string;
-}
-
-export interface SegmentedControlProps {
-  items: SegmentedItem[];
-  value: string;
-  onChange: (id: string) => void;
-  label?: string;
-  className?: string;
-}
+import type { SegmentedControlProps } from "./types";
 
 export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   items,
