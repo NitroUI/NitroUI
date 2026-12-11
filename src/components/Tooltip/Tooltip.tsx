@@ -14,15 +14,15 @@ export const Tooltip: React.FC<TooltipProps> = ({
 
   const child = React.isValidElement<{ "aria-describedby"?: string }>(children)
     ? React.cloneElement(children, {
-      "aria-describedby": [
-        typeof children.props["aria-describedby"] === "string"
-          ? children.props["aria-describedby"]
-          : "",
-        tooltipId,
-      ]
-        .filter(Boolean)
-        .join(" "),
-    })
+        "aria-describedby": [
+          typeof children.props["aria-describedby"] === "string"
+            ? children.props["aria-describedby"]
+            : "",
+          tooltipId,
+        ]
+          .filter(Boolean)
+          .join(" "),
+      })
     : children;
 
   return (
