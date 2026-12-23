@@ -9,6 +9,8 @@ A modern React component library built with TypeScript and Tailwind CSS. Designe
 [![npm version](https://img.shields.io/npm/v/@nitrobrain/ui)](https://www.npmjs.com/package/@nitrobrain/ui)
 [![downloads](https://img.shields.io/npm/dt/@nitrobrain/ui)](https://www.npmjs.com/package/@nitrobrain/ui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/NitroUI/NitroUI/actions/workflows/ci.yml/badge.svg)](https://github.com/NitroUI/NitroUI/actions/workflows/ci.yml)
+[![Security](https://github.com/NitroUI/NitroUI/actions/workflows/security.yml/badge.svg)](https://github.com/NitroUI/NitroUI/actions/workflows/security.yml)
 ---
 
 ## Why NitroUI?
