@@ -29,11 +29,13 @@ Install NitroUI using your preferred package manager:
 
 ```bash
 npm install @nitrobrain/ui
+```
 
-# or
+```bash
 pnpm add @nitrobrain/ui
+```
 
-# or
+```bash
 yarn add @nitrobrain/ui
 ```
 
